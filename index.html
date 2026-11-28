@@ -1,0 +1,2950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MALIK GAMES — Official Independent Video Game Studio</title>
+  <meta name="description" content="Official website of MALIK GAMES, independent video game studio. Discover THE HAUNTED HOUSE, studio news, releases, and upcoming projects." />
+
+  <!-- Custom Embedded SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2308080a'/%3E%3Crect x='2' y='2' width='60' height='60' rx='8' fill='none' stroke='%23ff1e38' stroke-width='3'/%3E%3Cpath d='M14 48V16h7l11 16 11-16h7v32h-7V28l-11 15-11-15v20z' fill='%23ffffff'/%3E%3Ccircle cx='32' cy='53' r='2.5' fill='%23ff1e38'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts for Premium Gaming Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. CSS VARIABLES & RESET
+       ========================================================================== */
+    :root {
+      --bg-primary: #060608;
+      --bg-secondary: #0d0e12;
+      --bg-card: #13151b;
+      --bg-card-hover: #191c24;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-neon: rgba(255, 30, 56, 0.55);
+      --neon-red: #ff1e38;
+      --neon-red-bright: #ff3b52;
+      --neon-red-dark: #9e0b1d;
+      --neon-glow: 0 0 18px rgba(255, 30, 56, 0.55), 0 0 38px rgba(255, 30, 56, 0.25);
+      --neon-glow-strong: 0 0 24px rgba(255, 30, 56, 0.8), 0 0 54px rgba(255, 30, 56, 0.4);
+      --text-primary: #f5f6f8;
+      --text-secondary: #a4a9b6;
+      --text-muted: #686e7c;
+      --font-display: 'Orbitron', sans-serif;
+      --font-heading: 'Rajdhani', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --nav-height: 78px;
+      --transition-fast: 0.22s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      --transition-smooth: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060608;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #232630;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--neon-red);
+    }
+
+    /* ==========================================================================
+       2. LOADING OVERLAY
+       ========================================================================== */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      background: #050507;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    #preloader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-emblem {
+      width: 76px;
+      height: 76px;
+      border: 2px solid rgba(255, 30, 56, 0.25);
+      border-top-color: var(--neon-red);
+      border-right-color: var(--neon-red);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--neon-glow);
+      animation: pulseRotate 1.4s ease-in-out infinite;
+      margin-bottom: 20px;
+    }
+
+    .loader-emblem span {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 2rem;
+      color: #fff;
+      text-shadow: 0 0 12px var(--neon-red);
+    }
+
+    .loader-bar-wrap {
+      width: 220px;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .loader-bar {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--neon-red-dark), var(--neon-red), #ff6b7c);
+      box-shadow: var(--neon-glow);
+      animation: loadFill 0.85s ease-out forwards;
+    }
+
+    .loader-text {
+      margin-top: 12px;
+      font-family: var(--font-heading);
+      letter-spacing: 0.25em;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+    }
+
+    @keyframes pulseRotate {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    @keyframes loadFill {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+
+    /* ==========================================================================
+       3. NAVIGATION HEADER (ROCKSTAR-INSPIRED SLEEK DARK BAR)
+       ========================================================================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-height);
+      background: rgba(6, 6, 8, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+      z-index: 1000;
+      transition: background var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .navbar.scrolled {
+      background: rgba(6, 6, 8, 0.97);
+      border-bottom-color: rgba(255, 30, 56, 0.3);
+    }
+
+    .nav-container {
+      max-width: 1380px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, #161820 0%, #090a0d 100%);
+      border: 1.5px solid var(--neon-red);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.35rem;
+      color: #fff;
+      box-shadow: 0 0 14px rgba(255, 30, 56, 0.35);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .brand-logo:hover .brand-badge {
+      transform: scale(1.05);
+      box-shadow: var(--neon-glow);
+    }
+
+    .brand-wordmark {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .brand-wordmark .top {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: 0.14em;
+      color: #fff;
+    }
+
+    .brand-wordmark .sub {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.72rem;
+      letter-spacing: 0.34em;
+      color: var(--neon-red);
+      margin-top: 3px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+      list-style: none;
+    }
+
+    .nav-link {
+      position: relative;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.02rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      padding: 8px 2px;
+      transition: color var(--transition-fast);
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0%;
+      height: 2px;
+      background: var(--neon-red);
+      box-shadow: var(--neon-glow);
+      transition: width var(--transition-fast);
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: #ffffff;
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      padding: 10px 20px;
+      background: rgba(255, 30, 56, 0.12);
+      border: 1px solid var(--neon-red);
+      border-radius: 4px;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #fff;
+      transition: all var(--transition-fast);
+    }
+
+    .nav-cta:hover {
+      background: var(--neon-red);
+      box-shadow: var(--neon-glow);
+      transform: translateY(-1px);
+    }
+
+    /* Mobile Hamburger */
+    .mobile-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      width: 30px;
+      padding: 4px 0;
+    }
+
+    .mobile-toggle span {
+      display: block;
+      width: 100%;
+      height: 2px;
+      background: #fff;
+      transition: all 0.3s ease;
+    }
+
+    .mobile-toggle.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+      background: var(--neon-red);
+    }
+    .mobile-toggle.open span:nth-child(2) {
+      opacity: 0;
+    }
+    .mobile-toggle.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+      background: var(--neon-red);
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      top: var(--nav-height);
+      left: 0;
+      right: 0;
+      background: rgba(9, 10, 14, 0.98);
+      border-bottom: 1px solid var(--border-neon);
+      padding: 24px 28px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      transform: translateY(-120%);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.35s ease;
+      z-index: 990;
+    }
+
+    .mobile-drawer.open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-drawer .nav-link {
+      font-size: 1.2rem;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    /* ==========================================================================
+       4. SHARED LAYOUT & BUTTONS
+       ========================================================================== */
+    main {
+      flex: 1;
+      padding-top: var(--nav-height);
+    }
+
+    .page-view {
+      display: none;
+      animation: pageFadeIn 0.45s ease forwards;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes pageFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    .section-pad {
+      padding: 88px 0;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 44px;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 18px;
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--neon-red);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.7rem, 3vw, 2.5rem);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 32px;
+      background: var(--neon-red);
+      color: #fff;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      border-radius: 4px;
+      box-shadow: var(--neon-glow);
+      transition: all var(--transition-fast);
+    }
+
+    .btn-primary:hover {
+      background: var(--neon-red-bright);
+      box-shadow: var(--neon-glow-strong);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 28px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border-radius: 4px;
+      transition: all var(--transition-fast);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--neon-red);
+      background: rgba(255, 30, 56, 0.12);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .tag-pill {
+      display: inline-block;
+      padding: 4px 12px;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      border-radius: 3px;
+      background: rgba(255, 30, 56, 0.15);
+      border: 1px solid rgba(255, 30, 56, 0.45);
+      color: #ff6b7d;
+    }
+
+    /* ==========================================================================
+       5. CINEMATIC HERO SECTION (HOME)
+       ========================================================================== */
+    .hero {
+      position: relative;
+      min-height: calc(100vh - var(--nav-height));
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 75% 30%, rgba(255, 30, 56, 0.18), transparent 48%),
+        radial-gradient(circle at 18% 80%, rgba(158, 11, 29, 0.22), transparent 52%),
+        linear-gradient(180deg, #07070a 0%, #0c0d12 55%, #060608 100%);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    /* Animated Grid & Fog Layer */
+    .hero-grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 30, 56, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 30, 56, 0.045) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse at center, black 35%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 35%, transparent 80%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+      padding: 64px 0;
+    }
+
+    .hero-emblem-large {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding: 10px 18px 10px 12px;
+      background: rgba(19, 21, 27, 0.85);
+      border: 1px solid rgba(255, 30, 56, 0.4);
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    .hero-emblem-box {
+      width: 52px;
+      height: 52px;
+      background: var(--neon-red);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.75rem;
+      color: #fff;
+      box-shadow: var(--neon-glow);
+    }
+
+    .hero-emblem-text {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.22em;
+      color: #fff;
+    }
+
+    .hero-welcome {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(2.3rem, 4.8vw, 4.1rem);
+      line-height: 1.08;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #ffffff;
+      margin-bottom: 20px;
+      text-shadow: 0 4px 28px rgba(0, 0, 0, 0.8);
+    }
+
+    .hero-welcome span {
+      display: block;
+      color: var(--neon-red);
+      text-shadow: 0 0 28px rgba(255, 30, 56, 0.55);
+    }
+
+    .hero-intro {
+      font-size: 1.08rem;
+      color: var(--text-secondary);
+      max-width: 610px;
+      margin-bottom: 34px;
+      line-height: 1.75;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 42px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      padding-top: 26px;
+      border-top: 1px solid var(--border-subtle);
+      max-width: 540px;
+    }
+
+    .hero-stat-val {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.45rem;
+      color: #fff;
+    }
+
+    .hero-stat-val span {
+      color: var(--neon-red);
+    }
+
+    .hero-stat-label {
+      font-family: var(--font-heading);
+      font-size: 0.82rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Hero Spotlight Artwork Card */
+    .hero-showcase {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-neon);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 36px rgba(255, 30, 56, 0.2);
+      transition: transform var(--transition-smooth);
+    }
+
+    .hero-showcase:hover {
+      transform: translateY(-6px);
+    }
+
+    .hero-showcase-art {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+    }
+
+    .hero-showcase-body {
+      padding: 24px 26px;
+      background: linear-gradient(180deg, #12141a 0%, #0b0c10 100%);
+    }
+
+    .hero-showcase-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .hero-showcase-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.45rem;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+
+    .hero-showcase-desc {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    /* ==========================================================================
+       6. GAME CARDS & LIBRARY GRID
+       ========================================================================== */
+    .games-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 34px;
+      background: var(--bg-secondary);
+      padding: 18px 22px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 250px;
+      max-width: 420px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 16px 12px 42px;
+      background: #08090c;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 5px;
+      color: #fff;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--neon-red);
+      box-shadow: 0 0 14px rgba(255, 30, 56, 0.3);
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      color: var(--text-muted);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .filter-btn {
+      padding: 9px 18px;
+      border-radius: 4px;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      transition: all var(--transition-fast);
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--neon-red);
+      border-color: var(--neon-red);
+      color: #fff;
+      box-shadow: 0 0 15px rgba(255, 30, 56, 0.4);
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 30px;
+    }
+
+    .game-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform var(--transition-smooth), border-color var(--transition-fast), box-shadow var(--transition-smooth);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .game-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--neon-red);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.8), 0 0 24px rgba(255, 30, 56, 0.25);
+    }
+
+    .game-card-cover {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #090a0d;
+    }
+
+    .game-card-cover svg,
+    .game-card-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .game-card:hover .game-card-cover svg,
+    .game-card:hover .game-card-cover img {
+      transform: scale(1.06);
+    }
+
+    .game-card-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 5px 12px;
+      background: rgba(6, 6, 8, 0.88);
+      border: 1px solid var(--neon-red);
+      border-radius: 4px;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      color: #fff;
+      text-transform: uppercase;
+    }
+
+    .game-card-platform {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      padding: 4px 10px;
+      background: rgba(6, 6, 8, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 3px;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      color: var(--text-secondary);
+    }
+
+    .game-card-body {
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .game-card-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.32rem;
+      letter-spacing: 0.05em;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .game-card-dev {
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      letter-spacing: 0.14em;
+      color: var(--neon-red);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .game-card-desc {
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+      flex: 1;
+    }
+
+    .game-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .game-card-cta {
+      color: var(--neon-red);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ==========================================================================
+       7. GAME DETAIL & OFFICIAL RELEASE SYSTEM (THE HAUNTED HOUSE)
+       ========================================================================== */
+    .game-detail-panel {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-neon);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-top: 24px;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.85);
+    }
+
+    .detail-banner {
+      position: relative;
+      min-height: 390px;
+      display: flex;
+      align-items: flex-end;
+      padding: 42px;
+      background: #070709;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .detail-banner-bg {
+      position: absolute;
+      inset: 0;
+      opacity: 0.88;
+    }
+
+    .detail-banner-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, #0d0e12 4%, rgba(13, 14, 18, 0.55) 55%, rgba(6, 6, 8, 0.35) 100%);
+    }
+
+    .detail-banner-content {
+      position: relative;
+      z-index: 2;
+      max-width: 820px;
+    }
+
+    .detail-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(2rem, 4.2vw, 3.3rem);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #fff;
+      margin: 12px 0 14px;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.9);
+    }
+
+    .detail-meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .detail-meta-strip span strong {
+      color: #fff;
+    }
+
+    .detail-body {
+      padding: 42px;
+    }
+
+    /* OFFICIAL RELEASE & COUNTDOWN BOX */
+    .release-hub {
+      background: linear-gradient(135deg, #14161e 0%, #0b0c10 100%);
+      border: 1.5px solid var(--neon-red);
+      border-radius: 10px;
+      padding: 32px;
+      margin-bottom: 44px;
+      box-shadow: 0 0 32px rgba(255, 30, 56, 0.16);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .release-hub-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .release-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 16px;
+      border-radius: 4px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      background: rgba(255, 30, 56, 0.18);
+      border: 1px solid var(--neon-red);
+      color: #ff5c70;
+    }
+
+    .release-status-badge.available {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: #10b981;
+      color: #34d399;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--neon-red);
+      box-shadow: 0 0 10px var(--neon-red);
+      animation: blinkDot 1.2s infinite;
+    }
+
+    .release-status-badge.available .status-dot {
+      background: #10b981;
+      box-shadow: 0 0 10px #10b981;
+      animation: none;
+    }
+
+    @keyframes blinkDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+
+    .release-date-info {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: 0.12em;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+    }
+
+    .release-date-info strong {
+      color: #fff;
+    }
+
+    .release-headline {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fff;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      max-width: 680px;
+      margin: 0 auto 28px;
+    }
+
+    .countdown-unit {
+      background: #08090c;
+      border: 1px solid rgba(255, 30, 56, 0.35);
+      border-radius: 8px;
+      padding: 18px 10px;
+      text-align: center;
+      box-shadow: inset 0 0 18px rgba(255, 30, 56, 0.08);
+    }
+
+    .countdown-num {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(1.7rem, 3.5vw, 2.6rem);
+      color: #fff;
+      line-height: 1.1;
+      text-shadow: 0 0 16px rgba(255, 30, 56, 0.45);
+    }
+
+    .countdown-label {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--neon-red);
+      margin-top: 6px;
+    }
+
+    .release-action-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      text-align: center;
+    }
+
+    .btn-locked {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 36px;
+      background: #1a1c24;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 5px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #6b7280;
+      cursor: not-allowed;
+      user-select: none;
+    }
+
+    /* Post-Release Unlocked Panel (Hidden until exact timestamp) */
+    .unlocked-panel {
+      display: none;
+      width: 100%;
+      max-width: 680px;
+      background: rgba(8, 9, 12, 0.9);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      border-radius: 8px;
+      padding: 26px;
+      text-align: center;
+    }
+
+    .unlocked-panel.visible {
+      display: block;
+      animation: pageFadeIn 0.5s ease forwards;
+    }
+
+    .game-code-box {
+      margin: 18px auto 22px;
+      padding: 16px 20px;
+      background: #11131a;
+      border: 1px dashed var(--neon-red);
+      border-radius: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .game-code-label {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.18em;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+    }
+
+    .game-code-value {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.45rem;
+      letter-spacing: 0.18em;
+      color: var(--neon-red);
+      text-shadow: 0 0 12px rgba(255, 30, 56, 0.45);
+    }
+
+    .btn-copy-code {
+      padding: 9px 18px;
+      background: rgba(255, 30, 56, 0.16);
+      border: 1px solid var(--neon-red);
+      border-radius: 4px;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.86rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #fff;
+      transition: all var(--transition-fast);
+    }
+
+    .btn-copy-code:hover {
+      background: var(--neon-red);
+      box-shadow: var(--neon-glow);
+    }
+
+    .copy-feedback {
+      display: none;
+      margin-top: 8px;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.16em;
+      color: #34d399;
+      text-transform: uppercase;
+    }
+
+    .copy-feedback.show {
+      display: block;
+    }
+
+    /* Game Details Two-Column Info */
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 38px;
+      margin-bottom: 44px;
+    }
+
+    .detail-block-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #fff;
+      margin-bottom: 16px;
+      padding-left: 12px;
+      border-left: 3px solid var(--neon-red);
+    }
+
+    .detail-text {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      color: var(--text-primary);
+      font-size: 0.95rem;
+    }
+
+    .feature-list li::before {
+      content: '▸';
+      color: var(--neon-red);
+      font-weight: bold;
+    }
+
+    .spec-card {
+      background: #090a0e;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 24px;
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.9rem;
+    }
+
+    .spec-row:last-child {
+      border-bottom: none;
+    }
+
+    .spec-key {
+      color: var(--text-muted);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .spec-val {
+      color: #fff;
+      font-weight: 500;
+      text-align: right;
+    }
+
+    /* Screenshots Gallery */
+    .screenshots-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .screenshot-item {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      aspect-ratio: 16 / 9;
+      background: #07080b;
+      transition: transform var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .screenshot-item:hover {
+      transform: scale(1.02);
+      border-color: var(--neon-red);
+    }
+
+    .screenshot-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 10px 14px;
+      background: linear-gradient(0deg, rgba(0,0,0,0.9), transparent);
+      font-family: var(--font-heading);
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    /* ==========================================================================
+       8. NEWS SECTION & MODAL
+       ========================================================================== */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 28px;
+    }
+
+    .news-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition-smooth), border-color var(--transition-fast);
+    }
+
+    .news-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-neon);
+    }
+
+    .news-thumb {
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .news-body {
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .news-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-heading);
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--neon-red);
+      margin-bottom: 10px;
+    }
+
+    .news-title {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.32rem;
+      line-height: 1.3;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    .news-excerpt {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+      flex: 1;
+    }
+
+    .btn-read-more {
+      align-self: flex-start;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #fff;
+      padding: 8px 16px;
+      border: 1px solid rgba(255, 30, 56, 0.5);
+      border-radius: 4px;
+      background: rgba(255, 30, 56, 0.08);
+      transition: all var(--transition-fast);
+    }
+
+    .btn-read-more:hover {
+      background: var(--neon-red);
+      box-shadow: var(--neon-glow);
+    }
+
+    /* ==========================================================================
+       9. ABOUT US PAGE
+       ========================================================================== */
+    .about-hero-card {
+      background: linear-gradient(135deg, #13151d 0%, #0a0b0f 100%);
+      border: 1px solid var(--border-neon);
+      border-radius: 12px;
+      padding: 44px;
+      margin-bottom: 42px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 26px;
+    }
+
+    .about-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 30px;
+      transition: border-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .about-card:hover {
+      border-color: var(--neon-red);
+      transform: translateY(-4px);
+    }
+
+    .about-card-num {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 0.9rem;
+      color: var(--neon-red);
+      letter-spacing: 0.2em;
+      margin-bottom: 10px;
+    }
+
+    .about-card h3 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      color: #fff;
+    }
+
+    .about-card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.75;
+    }
+
+    /* ==========================================================================
+       10. CONTACT PAGE
+       ========================================================================== */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 38px;
+    }
+
+    .contact-form-card,
+    .contact-info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 34px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 13px 16px;
+      background: #08090d;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 5px;
+      color: #fff;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--neon-red);
+      box-shadow: 0 0 14px rgba(255, 30, 56, 0.28);
+    }
+
+    .field-error {
+      color: #ff5c70;
+      font-size: 0.82rem;
+      margin-top: 6px;
+      display: none;
+    }
+
+    .field-error.visible {
+      display: block;
+    }
+
+    .form-notice {
+      display: none;
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 6px;
+      background: rgba(255, 193, 7, 0.1);
+      border: 1px solid rgba(255, 193, 7, 0.45);
+      color: #fde68a;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .form-notice.visible {
+      display: block;
+    }
+
+    .social-links-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .social-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px;
+      background: #090a0e;
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: all var(--transition-fast);
+    }
+
+    .social-btn:hover {
+      border-color: var(--neon-red);
+      color: var(--neon-red);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       11. MODAL (NEWS READER & SCREENSHOT LIGHTBOX)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 4, 6, 0.88);
+      backdrop-filter: blur(8px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: pageFadeIn 0.25s ease forwards;
+    }
+
+    .modal-box {
+      background: #111319;
+      border: 1px solid var(--neon-red);
+      border-radius: 10px;
+      max-width: 740px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 34px;
+      position: relative;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.95);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background var(--transition-fast);
+    }
+
+    .modal-close:hover {
+      background: var(--neon-red);
+    }
+
+    /* ==========================================================================
+       12. FOOTER & BACK TO TOP
+       ========================================================================== */
+    .footer {
+      background: #040406;
+      border-top: 1px solid var(--border-subtle);
+      padding: 60px 0 32px;
+      margin-top: auto;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .footer-desc {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      max-width: 360px;
+      margin-top: 16px;
+    }
+
+    .footer-heading {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .footer-links button,
+    .footer-links a {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      text-align: left;
+      transition: color var(--transition-fast);
+    }
+
+    .footer-links button:hover,
+    .footer-links a:hover {
+      color: var(--neon-red);
+    }
+
+    .footer-bottom {
+      padding-top: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .footer-bottom span.creator {
+      color: var(--text-secondary);
+    }
+
+    #backToTop {
+      position: fixed;
+      right: 26px;
+      bottom: 26px;
+      width: 46px;
+      height: 46px;
+      border-radius: 6px;
+      background: var(--neon-red);
+      color: #fff;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--neon-glow);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px);
+      transition: all var(--transition-fast);
+      z-index: 950;
+    }
+
+    #backToTop.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    #backToTop:hover {
+      background: var(--neon-red-bright);
+      transform: translateY(-3px);
+    }
+
+    /* ==========================================================================
+       13. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .hero-inner,
+      .detail-grid,
+      .contact-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .nav-links,
+      .nav-cta {
+        display: none;
+      }
+
+      .mobile-toggle {
+        display: flex;
+      }
+
+      .screenshots-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .countdown-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .detail-banner,
+      .detail-body {
+        padding: 26px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PRELOADER -->
+  <div id="preloader" aria-hidden="true">
+    <div class="loader-emblem"><span>M</span></div>
+    <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+    <div class="loader-text">MALIK GAMES // INITIALIZING</div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="brand-logo" data-page="home" aria-label="MALIK GAMES Home">
+        <div class="brand-badge">M</div>
+        <div class="brand-wordmark">
+          <span class="top">MALIK</span>
+          <span class="sub">GAMES</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#home" class="nav-link active" data-page="home">HOME</a></li>
+          <li><a href="#games" class="nav-link" data-page="games">GAMES</a></li>
+          <li><a href="#news" class="nav-link" data-page="news">NEWS</a></li>
+          <li><a href="#about" class="nav-link" data-page="about">ABOUT US</a></li>
+          <li><a href="#contact" class="nav-link" data-page="contact">CONTACT</a></li>
+        </ul>
+      </nav>
+
+      <button class="nav-cta" data-page="games">THE HAUNTED HOUSE</button>
+
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MOBILE DRAWER -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="#home" class="nav-link active" data-page="home">HOME</a>
+    <a href="#games" class="nav-link" data-page="games">GAMES</a>
+    <a href="#news" class="nav-link" data-page="news">NEWS</a>
+    <a href="#about" class="nav-link" data-page="about">ABOUT US</a>
+    <a href="#contact" class="nav-link" data-page="contact">CONTACT</a>
+  </div>
+
+  <main>
+    <!-- ======================================================================
+         PAGE 1: HOME
+         ====================================================================== -->
+    <section id="page-home" class="page-view active">
+      <!-- Cinematic Hero -->
+      <div class="hero">
+        <div class="hero-grid-overlay"></div>
+        <div class="container">
+          <div class="hero-inner">
+            <div>
+              <div class="hero-emblem-large">
+                <div class="hero-emblem-box">M</div>
+                <div class="hero-emblem-text">MALIK GAMES STUDIO</div>
+              </div>
+
+              <h1 class="hero-welcome">
+                WELCOME TO
+                <span>MALIK GAMES</span>
+              </h1>
+
+              <p class="hero-intro">
+                An independent video game development studio crafting atmospheric, story-driven, and unforgettable interactive experiences for PC players worldwide. Precision atmosphere, chilling tension, and handcrafted worlds built without compromise.
+              </p>
+
+              <div class="hero-actions">
+                <button class="btn-primary" data-page="games">
+                  <span>EXPLORE GAMES</span>
+                  <span>→</span>
+                </button>
+                <button class="btn-secondary" data-page="about">
+                  <span>OUR STUDIO</span>
+                </button>
+              </div>
+
+              <div class="hero-stats">
+                <div>
+                  <div class="hero-stat-val">PC<span>+</span></div>
+                  <div class="hero-stat-label">Windows Native</div>
+                </div>
+                <div>
+                  <div class="hero-stat-val">DEC <span>17</span></div>
+                  <div class="hero-stat-label">2026 Debut Launch</div>
+                </div>
+                <div>
+                  <div class="hero-stat-val">100<span>%</span></div>
+                  <div class="hero-stat-label">Independent Vision</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Featured Debut Showcase -->
+            <div class="hero-showcase">
+              <div class="hero-showcase-art">
+                <!-- Bespoke Atmospheric Horror Cover SVG -->
+                <svg viewBox="0 0 800 600" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <radialGradient id="moonGlow" cx="50%" cy="28%" r="45%">
+                      <stop offset="0%" stop-color="#ff1e38" stop-opacity="0.55" />
+                      <stop offset="55%" stop-color="#590612" stop-opacity="0.22" />
+                      <stop offset="100%" stop-color="#060608" stop-opacity="1" />
+                    </radialGradient>
+                    <linearGradient id="mansionGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#151720" />
+                      <stop offset="100%" stop-color="#050507" />
+                    </linearGradient>
+                  </defs>
+                  <rect width="800" height="600" fill="#060608" />
+                  <rect width="800" height="600" fill="url(#moonGlow)" />
+                  <!-- Blood Moon -->
+                  <circle cx="400" cy="165" r="76" fill="#ff1e38" opacity="0.22" />
+                  <circle cx="400" cy="165" r="54" fill="#ff2a44" opacity="0.85" />
+                  <!-- Fog Bands -->
+                  <ellipse cx="400" cy="490" rx="460" ry="70" fill="#1a1d26" opacity="0.55" />
+                  <!-- Haunted Mansion Silhouette -->
+                  <polygon points="220,460 220,270 280,210 340,270 340,220 400,145 460,220 460,270 520,210 580,270 580,460" fill="url(#mansionGrad)" stroke="#252834" stroke-width="2" />
+                  <!-- Spire -->
+                  <rect x="396" y="105" width="8" height="45" fill="#181a22" />
+                  <rect x="384" y="120" width="32" height="6" fill="#181a22" />
+                  <!-- Glowing Haunted Windows -->
+                  <rect x="268" y="295" width="24" height="38" rx="12" fill="#ff1e38" opacity="0.85" />
+                  <rect x="508" y="295" width="24" height="38" rx="12" fill="#ff1e38" opacity="0.85" />
+                  <rect x="384" y="245" width="32" height="48" rx="16" fill="#ff3b52" />
+                  <rect x="380" y="375" width="40" height="85" fill="#090a0d" stroke="#ff1e38" stroke-width="2" />
+                  <!-- Dead Trees -->
+                  <path d="M90 480 L110 340 L75 290 M110 340 L145 280 M690 480 L670 330 L710 275 M670 330 L635 285" stroke="#0c0d11" stroke-width="10" stroke-linecap="round" fill="none" />
+                  <!-- Ground -->
+                  <rect x="0" y="460" width="800" height="140" fill="#050507" />
+                  <text x="400" y="535" text-anchor="middle" fill="#ffffff" font-family="Orbitron, sans-serif" font-weight="900" font-size="34" letter-spacing="6">THE HAUNTED HOUSE</text>
+                  <text x="400" y="566" text-anchor="middle" fill="#ff1e38" font-family="Rajdhani, sans-serif" font-weight="700" font-size="16" letter-spacing="8">A MALIK GAMES ORIGINAL</text>
+                </svg>
+              </div>
+              <div class="hero-showcase-body">
+                <div class="hero-showcase-meta">
+                  <span class="tag-pill">FEATURED RELEASE</span>
+                  <span style="font-family:var(--font-heading);font-weight:700;font-size:0.85rem;color:var(--text-secondary);letter-spacing:0.12em;">17 DEC 2026</span>
+                </div>
+                <h2 class="hero-showcase-title">THE HAUNTED HOUSE</h2>
+                <p class="hero-showcase-desc">
+                  Enter a mysterious haunted house, explore dark rooms, solve challenging puzzles, discover terrifying secrets, and find a way to escape.
+                </p>
+                <button class="btn-primary" style="width:100%;" data-open-game="haunted-house">
+                  VIEW GAME &amp; RELEASE STATUS
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured & Latest Releases Section -->
+      <div class="section-pad">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-eyebrow">OFFICIAL CATALOG</span>
+              <h2 class="section-title">FEATURED &amp; LATEST RELEASES</h2>
+            </div>
+            <button class="btn-secondary" data-page="games">ALL GAMES →</button>
+          </div>
+
+          <div class="games-grid">
+            <!-- Official Flagship Game Card -->
+            <article class="game-card" data-open-game="haunted-house">
+              <div class="game-card-cover">
+                <svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="800" height="500" fill="#07080b" />
+                  <circle cx="400" cy="145" r="55" fill="#ff1e38" opacity="0.8" />
+                  <polygon points="240,410 240,235 300,180 350,235 350,185 400,120 450,185 450,235 500,180 560,235 560,410" fill="#13151d" stroke="#2c3040" stroke-width="2" />
+                  <rect x="285" y="255" width="22" height="34" rx="10" fill="#ff1e38" />
+                  <rect x="493" y="255" width="22" height="34" rx="10" fill="#ff1e38" />
+                  <rect x="386" y="210" width="28" height="42" rx="14" fill="#ff475c" />
+                  <rect x="0" y="410" width="800" height="90" fill="#050507" />
+                  <text x="400" y="462" text-anchor="middle" fill="#fff" font-family="Orbitron, sans-serif" font-weight="800" font-size="26" letter-spacing="4">THE HAUNTED HOUSE</text>
+                </svg>
+                <span class="game-card-badge" id="homeCardStatusBadge">COMING SOON</span>
+                <span class="game-card-platform">WINDOWS PC</span>
+              </div>
+              <div class="game-card-body">
+                <div class="game-card-dev">MALIK GAMES • HORROR</div>
+                <h3 class="game-card-title">THE HAUNTED HOUSE</h3>
+                <p class="game-card-desc">
+                  Enter a mysterious haunted house, explore dark rooms, solve challenging puzzles, discover terrifying secrets, and find a way to escape.
+                </p>
+                <div class="game-card-footer">
+                  <span style="color:var(--text-secondary);">RELEASE: 17 DEC 2026</span>
+                  <span class="game-card-cta">OPEN DETAILS →</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Upcoming Project Teaser 1 -->
+            <article class="game-card" data-page="news">
+              <div class="game-card-cover">
+                <svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="800" height="500" fill="#08090e" />
+                  <circle cx="400" cy="250" r="140" fill="none" stroke="#ff1e38" stroke-width="2" stroke-dasharray="10 8" opacity="0.6" />
+                  <circle cx="400" cy="250" r="85" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.25" />
+                  <text x="400" y="242" text-anchor="middle" fill="#ff1e38" font-family="Orbitron, sans-serif" font-weight="800" font-size="22" letter-spacing="6">PROJECT ECLIPSE</text>
+                  <text x="400" y="274" text-anchor="middle" fill="#a4a9b6" font-family="Rajdhani, sans-serif" font-weight="700" font-size="15" letter-spacing="5">IN EARLY CONCEPT PHASE</text>
+                </svg>
+                <span class="game-card-badge">UPCOMING PROJECT</span>
+                <span class="game-card-platform">WINDOWS PC</span>
+              </div>
+              <div class="game-card-body">
+                <div class="game-card-dev">MALIK GAMES • SCI-FI THRILLER</div>
+                <h3 class="game-card-title">PROJECT: ECLIPSE (CODENAME)</h3>
+                <p class="game-card-desc">
+                  An unannounced narrative thriller currently in early pre-production at MALIK GAMES following the debut of The Haunted House.
+                </p>
+                <div class="game-card-footer">
+                  <span style="color:var(--text-muted);">STATUS: IN DEVELOPMENT</span>
+                  <span class="game-card-cta">READ BRIEF →</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- Latest News Preview on Home -->
+      <div class="section-pad" style="background:var(--bg-secondary);border-top:1px solid var(--border-subtle);">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-eyebrow">STUDIO WIRE</span>
+              <h2 class="section-title">LATEST NEWS</h2>
+            </div>
+            <button class="btn-secondary" data-page="news">NEWS ARCHIVE →</button>
+          </div>
+
+          <div class="news-grid" id="homeNewsContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PAGE 2: GAMES LIBRARY & FULL DETAILS
+         ====================================================================== -->
+    <section id="page-games" class="page-view">
+      <div class="section-pad">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-eyebrow">MALIK GAMES LIBRARY</span>
+              <h2 class="section-title">OFFICIAL GAMES</h2>
+            </div>
+          </div>
+
+          <!-- Search & Category Filter -->
+          <div class="games-toolbar">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="text" id="gameSearchInput" placeholder="Search games by title, genre, or platform..." aria-label="Search games" />
+            </div>
+
+            <div class="filter-pills">
+              <button class="filter-btn active" data-filter="ALL">ALL</button>
+              <button class="filter-btn" data-filter="HORROR">HORROR</button>
+              <button class="filter-btn" data-filter="UPCOMING">UPCOMING</button>
+            </div>
+          </div>
+
+          <!-- Games Grid -->
+          <div class="games-grid" id="gamesLibraryGrid"></div>
+
+          <!-- Full Interactive Game Detail View (THE HAUNTED HOUSE) -->
+          <div id="gameDetailContainer" class="game-detail-panel">
+            <div class="detail-banner">
+              <div class="detail-banner-bg">
+                <svg viewBox="0 0 1200 450" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <radialGradient id="detailGlow" cx="50%" cy="35%" r="55%">
+                      <stop offset="0%" stop-color="#ff1e38" stop-opacity="0.38" />
+                      <stop offset="100%" stop-color="#060608" stop-opacity="1" />
+                    </radialGradient>
+                  </defs>
+                  <rect width="1200" height="450" fill="#060608" />
+                  <rect width="1200" height="450" fill="url(#detailGlow)" />
+                  <polygon points="360,420 360,210 440,145 520,210 520,150 600,75 680,150 680,210 760,145 840,210 840,420" fill="#12141c" stroke="#282c3a" stroke-width="2" />
+                  <rect x="425" y="235" width="26" height="42" rx="13" fill="#ff1e38" />
+                  <rect x="749" y="235" width="26" height="42" rx="13" fill="#ff1e38" />
+                  <rect x="582" y="185" width="36" height="52" rx="18" fill="#ff3b52" />
+                </svg>
+              </div>
+              <div class="detail-banner-gradient"></div>
+              <div class="detail-banner-content">
+                <span class="tag-pill">CATEGORY: HORROR</span>
+                <h2 class="detail-title">THE HAUNTED HOUSE</h2>
+                <div class="detail-meta-strip">
+                  <span>DEVELOPER: <strong>MALIK GAMES</strong></span>
+                  <span>•</span>
+                  <span>PLATFORM: <strong>WINDOWS PC</strong></span>
+                  <span>•</span>
+                  <span>RELEASE: <strong>17 DECEMBER 2026 (12:00 PM UTC+1)</strong></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="detail-body">
+              <!-- OFFICIAL RELEASE SYSTEM -->
+              <div class="release-hub" id="officialReleaseHub">
+                <div class="release-hub-top">
+                  <div class="release-status-badge" id="releaseStatusBadge">
+                    <span class="status-dot"></span>
+                    <span id="releaseStatusText">COMING SOON</span>
+                  </div>
+                  <div class="release-date-info">
+                    OFFICIAL LAUNCH: <strong>17 DECEMBER 2026 — 12:00 PM ALGERIA TIME (UTC+1)</strong>
+                  </div>
+                </div>
+
+                <h3 class="release-headline" id="releaseHeadline">THE HAUNTED HOUSE IS COMING SOON</h3>
+
+                <!-- Live Countdown Timer -->
+                <div class="countdown-grid" id="countdownGrid">
+                  <div class="countdown-unit">
+                    <div class="countdown-num" id="cdDays">00</div>
+                    <div class="countdown-label">DAYS</div>
+                  </div>
+                  <div class="countdown-unit">
+                    <div class="countdown-num" id="cdHours">00</div>
+                    <div class="countdown-label">HOURS</div>
+                  </div>
+                  <div class="countdown-unit">
+                    <div class="countdown-num" id="cdMinutes">00</div>
+                    <div class="countdown-label">MINUTES</div>
+                  </div>
+                  <div class="countdown-unit">
+                    <div class="countdown-num" id="cdSeconds">00</div>
+                    <div class="countdown-label">SECONDS</div>
+                  </div>
+                </div>
+
+                <!-- Pre-Release Locked State -->
+                <div class="release-action-area" id="preReleaseLockArea">
+                  <button type="button" class="btn-locked" disabled aria-disabled="true">
+                    <span>🔒 DOWNLOAD LOCKED</span>
+                  </button>
+                  <p style="font-size:0.86rem;color:var(--text-muted);max-width:540px;">
+                    The download link and official activation code will automatically unlock on December 17, 2026 at 12:00 PM Algeria Time (UTC+1).
+                  </p>
+                </div>
+
+                <!-- Post-Release Unlocked Panel (Revealed at exact timestamp) -->
+                <div class="unlocked-panel" id="postReleaseUnlockArea">
+                  <p style="font-family:var(--font-heading);font-weight:700;letter-spacing:0.15em;color:#34d399;text-transform:uppercase;margin-bottom:6px;">
+                    OFFICIAL RELEASE UNLOCKED — READY FOR WINDOWS PC
+                  </p>
+
+                  <div class="game-code-box">
+                    <span class="game-code-label">OFFICIAL GAME CODE:</span>
+                    <span class="game-code-value" id="officialGameCode">M14051701</span>
+                    <button type="button" class="btn-copy-code" id="copyCodeBtn">COPY CODE</button>
+                  </div>
+                  <div class="copy-feedback" id="copyFeedback">CODE COPIED SUCCESSFULLY</div>
+
+                  <a
+                    id="officialDownloadBtn"
+                    href="https://download944.mediafire.com/7i812n13vmyg7R0N53j0ECmguKyhqSEmW1Lnt4RjnV30RAzUDGSBeXj90pB0kNNH55-9Fvsy3UbQlSSh3ugM4_A9ign0F1A3P25SzrNjW3kuIhyycYGvTH-H8tpv9gIK5-_khY9pq7tdKJ1dfsF1JP5-FpZgcUtnV2WJe2OxOtpEtqRw/u5wfqe66qjzces6/THE+HAUNTED+HOUSE.zip"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-primary"
+                    style="margin-top:10px;"
+                  >
+                    DOWNLOAD THE HAUNTED HOUSE
+                  </a>
+                </div>
+              </div>
+
+              <!-- Game Overview, Features & System Requirements -->
+              <div class="detail-grid">
+                <div>
+                  <h3 class="detail-block-title">ABOUT THE GAME</h3>
+                  <p class="detail-text">
+                    Enter a mysterious haunted house, explore dark rooms, solve challenging puzzles, discover terrifying secrets, and find a way to escape.
+                  </p>
+                  <p class="detail-text">
+                    Trapped behind locked iron gates inside an abandoned estate shrouded in silence, every corridor hides clues left behind by those who never made it out. Manage your light source, inspect forgotten journals, unlock sealed wings of the manor, and survive the presence stalking the shadows.
+                  </p>
+
+                  <h3 class="detail-block-title">KEY FEATURES</h3>
+                  <ul class="feature-list">
+                    <li>Atmospheric Psychological Horror — Dynamic shadows, spatial audio cues, and oppressive tension across every floor.</li>
+                    <li>Challenging Environmental Puzzles — Decipher cryptic mechanisms, hidden keys, and multi-room logic locks.</li>
+                    <li>Deep Exploration &amp; Lore — Uncover scattered notes and dark family secrets concealed throughout the estate.</li>
+                    <li>Built &amp; Optimized for Windows PC — Smooth keyboard and mouse controls with crisp visual presentation.</li>
+                  </ul>
+                </div>
+
+                <div>
+                  <h3 class="detail-block-title">GAME INFORMATION</h3>
+                  <div class="spec-card" style="margin-bottom:26px;">
+                    <div class="spec-row"><span class="spec-key">Title</span><span class="spec-val">THE HAUNTED HOUSE</span></div>
+                    <div class="spec-row"><span class="spec-key">Developer</span><span class="spec-val">MALIK GAMES</span></div>
+                    <div class="spec-row"><span class="spec-key">Genre</span><span class="spec-val">HORROR</span></div>
+                    <div class="spec-row"><span class="spec-key">Platform</span><span class="spec-val">WINDOWS PC</span></div>
+                    <div class="spec-row"><span class="spec-key">Release Date</span><span class="spec-val">17 DECEMBER 2026</span></div>
+                    <div class="spec-row"><span class="spec-key">Release Time</span><span class="spec-val">12:00 PM (UTC+1)</span></div>
+                  </div>
+
+                  <h3 class="detail-block-title">SYSTEM REQUIREMENTS (PC)</h3>
+                  <div class="spec-card">
+                    <div class="spec-row"><span class="spec-key">OS</span><span class="spec-val">Windows 10 / 11 (64-bit)</span></div>
+                    <div class="spec-row"><span class="spec-key">Processor</span><span class="spec-val">Intel Core i5 / AMD Ryzen 5</span></div>
+                    <div class="spec-row"><span class="spec-key">Memory</span><span class="spec-val">8 GB RAM</span></div>
+                    <div class="spec-row"><span class="spec-key">Graphics</span><span class="spec-val">NVIDIA GTX 1060 / RX 580</span></div>
+                    <div class="spec-row"><span class="spec-key">DirectX</span><span class="spec-val">Version 11 / 12</span></div>
+                    <div class="spec-row"><span class="spec-key">Storage</span><span class="spec-val">4 GB Available Space</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Screenshots Gallery -->
+              <h3 class="detail-block-title">SCREENSHOTS GALLERY</h3>
+              <div class="screenshots-grid">
+                <div class="screenshot-item" data-shot="0">
+                  <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="640" height="360" fill="#08090c" />
+                    <polygon points="120,360 240,120 400,120 520,360" fill="#12141b" />
+                    <rect x="285" y="135" width="70" height="115" fill="#1d090e" stroke="#ff1e38" stroke-width="2" />
+                    <circle cx="320" cy="75" r="24" fill="#ff1e38" opacity="0.35" />
+                    <line x1="320" y1="0" x2="320" y2="65" stroke="#4b5563" stroke-width="3" />
+                  </svg>
+                  <div class="screenshot-caption">01 // THE GRAND FOYER</div>
+                </div>
+
+                <div class="screenshot-item" data-shot="1">
+                  <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="640" height="360" fill="#07080a" />
+                    <rect x="70" y="55" width="110" height="190" fill="#141720" stroke="#2d3242" stroke-width="2" />
+                    <rect x="460" y="55" width="110" height="190" fill="#141720" stroke="#2d3242" stroke-width="2" />
+                    <circle cx="320" cy="180" r="95" fill="#ff1e38" opacity="0.14" />
+                    <rect x="275" y="130" width="90" height="110" rx="6" fill="#161822" stroke="#ff1e38" stroke-width="2" />
+                    <circle cx="320" cy="185" r="18" fill="none" stroke="#ff1e38" stroke-width="3" />
+                  </svg>
+                  <div class="screenshot-caption">02 // SEALED PUZZLE CHAMBER</div>
+                </div>
+
+                <div class="screenshot-item" data-shot="2">
+                  <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="640" height="360" fill="#060608" />
+                    <path d="M0 320 Q320 250 640 320 L640 360 L0 360 Z" fill="#11131a" />
+                    <rect x="250" y="70" width="140" height="220" rx="70" fill="#14070a" stroke="#ff1e38" stroke-width="2.5" />
+                    <line x1="320" y1="70" x2="320" y2="290" stroke="#262a36" stroke-width="4" />
+                    <line x1="250" y1="180" x2="390" y2="180" stroke="#262a36" stroke-width="4" />
+                  </svg>
+                  <div class="screenshot-caption">03 // EAST WING CORRIDOR</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PAGE 3: NEWS
+         ====================================================================== -->
+    <section id="page-news" class="page-view">
+      <div class="section-pad">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-eyebrow">OFFICIAL DISPATCHES</span>
+              <h2 class="section-title">STUDIO NEWS &amp; UPDATES</h2>
+            </div>
+          </div>
+
+          <div class="news-grid" id="newsPageGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PAGE 4: ABOUT US
+         ====================================================================== -->
+    <section id="page-about" class="page-view">
+      <div class="section-pad">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-eyebrow">INDEPENDENT STUDIO</span>
+              <h2 class="section-title">ABOUT MALIK GAMES</h2>
+            </div>
+          </div>
+
+          <div class="about-hero-card">
+            <span class="tag-pill" style="margin-bottom:14px;">EST. 2026 • FOUNDED BY MALIK</span>
+            <h3 style="font-family:var(--font-display);font-size:clamp(1.5rem,3vw,2.2rem);margin-bottom:16px;letter-spacing:0.05em;">
+              CRAFTING ATMOSPHERIC WORLDS WITH PRECISION &amp; PASSION
+            </h3>
+            <p style="color:var(--text-secondary);font-size:1.05rem;max-width:860px;line-height:1.8;">
+              MALIK GAMES is an independent video game development studio founded by Malik with a singular goal: to create memorable, immersive, and tension-filled gaming experiences that respect players' intelligence and deliver pure atmosphere from the first second to the final credits.
+            </p>
+          </div>
+
+          <div class="about-grid">
+            <div class="about-card">
+              <div class="about-card-num">01 // ORIGINS</div>
+              <h3>OUR STORY</h3>
+              <p>
+                Born from a deep passion for interactive storytelling and classic suspense design, MALIK GAMES began as a focused independent initiative to build original PC titles from the ground up. Every environment, puzzle mechanic, and sound cue is crafted with hands-on dedication.
+              </p>
+            </div>
+
+            <div class="about-card">
+              <div class="about-card-num">02 // PURPOSE</div>
+              <h3>OUR MISSION</h3>
+              <p>
+                Our mission is to design tightly crafted, high-tension video games where atmosphere, exploration, and clever problem-solving take center stage—proving that an independent studio can deliver a bold, unforgettable player experience.
+              </p>
+            </div>
+
+            <div class="about-card">
+              <div class="about-card-num">03 // HORIZON</div>
+              <h3>OUR VISION</h3>
+              <p>
+                We envision MALIK GAMES growing into a recognized home for original horror, thriller, and narrative-driven PC franchises, defined by unmistakable visual identity, technical polish, and community trust.
+              </p>
+            </div>
+
+            <div class="about-card">
+              <div class="about-card-num">04 // CRAFT</div>
+              <h3>OUR DEVELOPMENT</h3>
+              <p>
+                We follow an iterative, gameplay-first development philosophy—prototyping room layouts, lighting contrast, and puzzle pacing early to ensure every moment inside our worlds feels deliberate, responsive, and rewarding.
+              </p>
+            </div>
+
+            <div class="about-card">
+              <div class="about-card-num">05 // ROADMAP</div>
+              <h3>OUR FUTURE PROJECTS</h3>
+              <p>
+                Following the official December 17, 2026 release of <strong>THE HAUNTED HOUSE</strong>, MALIK GAMES will expand its universe with post-launch updates and begin full production on our next PC title, <em>Project: Eclipse</em>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PAGE 5: CONTACT
+         ====================================================================== -->
+    <section id="page-contact" class="page-view">
+      <div class="section-pad">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-eyebrow">GET IN TOUCH</span>
+              <h2 class="section-title">CONTACT MALIK GAMES</h2>
+            </div>
+          </div>
+
+          <div class="contact-layout">
+            <!-- Validated Contact Form -->
+            <div class="contact-form-card">
+              <h3 class="detail-block-title">SEND A MESSAGE</h3>
+              <p style="color:var(--text-secondary);font-size:0.94rem;margin-bottom:24px;">
+                Have a question about <strong>THE HAUNTED HOUSE</strong>, press inquiries, or studio feedback? Complete the validated form below.
+              </p>
+
+              <form id="contactForm" novalidate>
+                <div class="form-group">
+                  <label for="contactName">YOUR NAME *</label>
+                  <input type="text" id="contactName" class="form-control" placeholder="Enter your full name" required />
+                  <div class="field-error" id="errName">Please enter your name (at least 2 characters).</div>
+                </div>
+
+                <div class="form-group">
+                  <label for="contactEmail">EMAIL ADDRESS *</label>
+                  <input type="email" id="contactEmail" class="form-control" placeholder="you@example.com" required />
+                  <div class="field-error" id="errEmail">Please enter a valid email address.</div>
+                </div>
+
+                <div class="form-group">
+                  <label for="contactSubject">SUBJECT *</label>
+                  <input type="text" id="contactSubject" class="form-control" placeholder="Game Support / Press / General Inquiry" required />
+                  <div class="field-error" id="errSubject">Please enter a subject for your message.</div>
+                </div>
+
+                <div class="form-group">
+                  <label for="contactMessage">MESSAGE *</label>
+                  <textarea id="contactMessage" rows="5" class="form-control" placeholder="Write your message to MALIK GAMES..." required></textarea>
+                  <div class="field-error" id="errMessage">Please enter a message (at least 10 characters).</div>
+                </div>
+
+                <button type="submit" class="btn-primary" style="width:100%;">VALIDATE &amp; PREPARE MESSAGE</button>
+
+                <div class="form-notice" id="formNotice" role="status"></div>
+              </form>
+            </div>
+
+            <!-- Studio Contact Information & Social Channels -->
+            <div class="contact-info-card">
+              <h3 class="detail-block-title">STUDIO INFORMATION</h3>
+              <div class="spec-card" style="margin-bottom:26px;">
+                <div class="spec-row"><span class="spec-key">Studio</span><span class="spec-val">MALIK GAMES</span></div>
+                <div class="spec-row"><span class="spec-key">Founder</span><span class="spec-val">Malik</span></div>
+                <div class="spec-row"><span class="spec-key">Time Zone</span><span class="spec-val">Algeria Time (UTC+1)</span></div>
+                <div class="spec-row"><span class="spec-key">Official Email</span><span class="spec-val">contact@malikgames.studio</span></div>
+                <div class="spec-row"><span class="spec-key">Primary Platform</span><span class="spec-val">Windows PC</span></div>
+              </div>
+
+              <h3 class="detail-block-title">OFFICIAL CHANNELS</h3>
+              <p style="color:var(--text-secondary);font-size:0.9rem;">
+                Follow MALIK GAMES for trailers, launch alerts, and behind-the-scenes development updates.
+              </p>
+
+              <div class="social-links-grid">
+                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-btn">YOUTUBE</a>
+                <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="social-btn">X / TWITTER</a>
+                <a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="social-btn">DISCORD</a>
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-btn">INSTAGRAM</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL FOR NEWS ARTICLES & SCREENSHOTS -->
+  <div class="modal-backdrop" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close modal">✕</button>
+      <div id="modalBodyContent"></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo" data-page="home">
+            <div class="brand-badge">M</div>
+            <div class="brand-wordmark">
+              <span class="top">MALIK</span>
+              <span class="sub">GAMES</span>
+            </div>
+          </div>
+          <p class="footer-desc">
+            Independent video game development studio dedicated to atmospheric horror, gripping narratives, and precision PC gaming experiences.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">NAVIGATION</h4>
+          <ul class="footer-links">
+            <li><button type="button" data-page="home">HOME</button></li>
+            <li><button type="button" data-page="games">GAMES</button></li>
+            <li><button type="button" data-page="news">NEWS</button></li>
+            <li><button type="button" data-page="about">ABOUT US</button></li>
+            <li><button type="button" data-page="contact">CONTACT</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">FEATURED TITLE</h4>
+          <ul class="footer-links">
+            <li><button type="button" data-open-game="haunted-house">THE HAUNTED HOUSE (PC)</button></li>
+            <li><span style="color:var(--text-muted);font-size:0.85rem;">Launch: 17 Dec 2026 • 12:00 PM UTC+1</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>MALIK GAMES &copy; 2026. ALL RIGHTS RESERVED.</span>
+        <span class="creator">Created by Malik.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BACK TO TOP BUTTON -->
+  <button type="button" id="backToTop" aria-label="Back to top">↑</button>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ========================================================================
+         1. DATA STORE (GAMES & NEWS)
+         ======================================================================== */
+      const GAMES_DATA = [
+        {
+          id: 'haunted-house',
+          title: 'THE HAUNTED HOUSE',
+          category: 'HORROR',
+          filterTag: 'HORROR',
+          platform: 'WINDOWS PC',
+          developer: 'MALIK GAMES',
+          releaseText: '17 DECEMBER 2026',
+          description: 'Enter a mysterious haunted house, explore dark rooms, solve challenging puzzles, discover terrifying secrets, and find a way to escape.'
+        },
+        {
+          id: 'project-eclipse',
+          title: 'PROJECT: ECLIPSE',
+          category: 'SCI-FI THRILLER',
+          filterTag: 'UPCOMING',
+          platform: 'WINDOWS PC',
+          developer: 'MALIK GAMES',
+          releaseText: 'IN DEVELOPMENT',
+          description: 'An upcoming atmospheric thriller from MALIK GAMES currently in early pre-production. Official reveal scheduled after The Haunted House launch.'
+        }
+      ];
+
+      const NEWS_DATA = [
+        {
+          id: 'news-1',
+          category: 'RELEASE ANNOUNCEMENT',
+          date: 'NOVEMBER 2026',
+          title: 'THE HAUNTED HOUSE OFFICIAL RELEASE DATE & TIME CONFIRMED',
+          excerpt: 'MALIK GAMES officially announces that THE HAUNTED HOUSE will launch on Windows PC on December 17, 2026 at 12:00 PM Algeria Time (UTC+1).',
+          fullContent: 'MALIK GAMES is proud to confirm the global Windows PC launch schedule for our debut horror title, THE HAUNTED HOUSE. Players will be able to unlock the official download and activation code directly on this website on December 17, 2026 at exactly 12:00 PM Algeria Time (UTC+1). Prepare to step inside the manor, solve intricate environmental puzzles, and uncover what lurks behind locked doors.'
+        },
+        {
+          id: 'news-2',
+          category: 'DEVELOPMENT UPDATE',
+          date: 'OCTOBER 2026',
+          title: 'LIGHTING, AUDIO & PUZZLE POLISH INSIDE THE MANOR',
+          excerpt: 'Take a closer look at how dynamic shadows, spatial footsteps, and multi-stage locks elevate tension throughout THE HAUNTED HOUSE.',
+          fullContent: 'During final production milestones on THE HAUNTED HOUSE, our focus has been on atmospheric precision. Every corridor has been tuned with directional sound cues, flickering light falloff, and tactile puzzle mechanisms so players rely on sharp observation and nerve to escape.'
+        },
+        {
+          id: 'news-3',
+          category: 'STUDIO ANNOUNCEMENT',
+          date: 'SEPTEMBER 2026',
+          title: 'WELCOME TO THE OFFICIAL MALIK GAMES WEBSITE',
+          excerpt: 'Our official digital headquarters is live—featuring our game library, live launch countdown system, news wire, and studio roadmap.',
+          fullContent: 'Welcome to the official online home of MALIK GAMES. Built as a central hub for our players, this platform houses complete details for THE HAUNTED HOUSE, real-time release tracking, official studio dispatches, and upcoming project reveals.'
+        },
+        {
+          id: 'news-4',
+          category: 'UPCOMING GAMES',
+          date: 'AUGUST 2026',
+          title: 'EARLY CONCEPT WORK BEGINS ON PROJECT: ECLIPSE',
+          excerpt: 'While full studio focus remains on finishing THE HAUNTED HOUSE, initial worldbuilding has started for our second independent PC title.',
+          fullContent: 'Following the December 2026 launch of THE HAUNTED HOUSE, MALIK GAMES will transition into active pre-production on Project: Eclipse—an atmospheric narrative thriller exploring isolation and mystery on Windows PC.'
+        }
+      ];
+
+      const SCREENSHOTS_DATA = [
+        {
+          title: '01 // THE GRAND FOYER',
+          desc: 'Step through the heavy oak doors into the dimly lit entrance hall of THE HAUNTED HOUSE, where every shadow conceals a clue.'
+        },
+        {
+          title: '02 // SEALED PUZZLE CHAMBER',
+          desc: 'Inspect cryptic mechanisms and solve challenging environmental puzzles to unlock restricted wings of the estate.'
+        },
+        {
+          title: '03 // EAST WING CORRIDOR',
+          desc: 'Navigate narrow, silent hallways where careful observation is the only way to survive and find an escape route.'
+        }
+      ];
+
+      /* ========================================================================
+         2. PRELOADER & NAVIGATION ROUTING
+         ======================================================================== */
+      window.addEventListener('load', function () {
+        const preloader = document.getElementById('preloader');
+        setTimeout(function () {
+          preloader.classList.add('hidden');
+        }, 550);
+      });
+
+      const pages = document.querySelectorAll('.page-view');
+      const navLinks = document.querySelectorAll('.nav-link');
+      const mobileToggle = document.getElementById('mobileToggle');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+
+      function navigateToPage(pageId, scrollToDetail) {
+        const targetSection = document.getElementById('page-' + pageId);
+        if (!targetSection) return;
+
+        pages.forEach(function (sec) {
+          sec.classList.remove('active');
+        });
+        targetSection.classList.add('active');
+
+        navLinks.forEach(function (link) {
+          if (link.getAttribute('data-page') === pageId) {
+            link.classList.add('active');
+          } else {
+            link.classList.remove('active');
+          }
+        });
+
+        // Close mobile drawer if open
+        mobileDrawer.classList.remove('open');
+        mobileToggle.classList.remove('open');
+        mobileToggle.setAttribute('aria-expanded', 'false');
+
+        if (scrollToDetail) {
+          const detailEl = document.getElementById('gameDetailContainer');
+          if (detailEl) {
+            setTimeout(function () {
+              detailEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 60);
+            return;
+          }
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.addEventListener('click', function (e) {
+        const pageTrigger = e.target.closest('[data-page]');
+        if (pageTrigger) {
+          e.preventDefault();
+          const targetPage = pageTrigger.getAttribute('data-page');
+          navigateToPage(targetPage, false);
+          return;
+        }
+
+        const gameTrigger = e.target.closest('[data-open-game]');
+        if (gameTrigger) {
+          e.preventDefault();
+          const gameId = gameTrigger.getAttribute('data-open-game');
+          if (gameId === 'haunted-house') {
+            navigateToPage('games', true);
+          } else {
+            navigateToPage('news', false);
+          }
+        }
+      });
+
+      mobileToggle.addEventListener('click', function () {
+        const isOpen = mobileDrawer.classList.toggle('open');
+        mobileToggle.classList.toggle('open', isOpen);
+        mobileToggle.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      /* ========================================================================
+         3. RENDER GAMES LIBRARY & SEARCH / FILTER
+         ======================================================================== */
+      const gamesLibraryGrid = document.getElementById('gamesLibraryGrid');
+      const gameSearchInput = document.getElementById('gameSearchInput');
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      let currentFilter = 'ALL';
+
+      function renderGamesLibrary() {
+        const query = (gameSearchInput.value || '').trim().toLowerCase();
+        const filtered = GAMES_DATA.filter(function (game) {
+          const matchesFilter = currentFilter === 'ALL' || game.filterTag === currentFilter;
+          const matchesQuery =
+            game.title.toLowerCase().includes(query) ||
+            game.category.toLowerCase().includes(query) ||
+            game.platform.toLowerCase().includes(query) ||
+            game.description.toLowerCase().includes(query);
+          return matchesFilter && matchesQuery;
+        });
+
+        if (filtered.length === 0) {
+          gamesLibraryGrid.innerHTML =
+            '<div style="grid-column:1/-1;padding:36px;text-align:center;background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:8px;color:var(--text-secondary);">No games matched your search criteria.</div>';
+          return;
+        }
+
+        gamesLibraryGrid.innerHTML = filtered
+          .map(function (game) {
+            const isFlagship = game.id === 'haunted-house';
+            const artSvg = isFlagship
+              ? '<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="500" fill="#07080b"/><circle cx="400" cy="145" r="55" fill="#ff1e38" opacity="0.82"/><polygon points="240,410 240,235 300,180 350,235 350,185 400,120 450,185 450,235 500,180 560,235 560,410" fill="#13151d" stroke="#2c3040" stroke-width="2"/><rect x="285" y="255" width="22" height="34" rx="10" fill="#ff1e38"/><rect x="493" y="255" width="22" height="34" rx="10" fill="#ff1e38"/><rect x="386" y="210" width="28" height="42" rx="14" fill="#ff475c"/><rect x="0" y="410" width="800" height="90" fill="#050507"/><text x="400" y="462" text-anchor="middle" fill="#fff" font-family="Orbitron, sans-serif" font-weight="800" font-size="26" letter-spacing="4">THE HAUNTED HOUSE</text></svg>'
+              : '<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="500" fill="#08090e"/><circle cx="400" cy="250" r="130" fill="none" stroke="#ff1e38" stroke-width="2" stroke-dasharray="10 8" opacity="0.65"/><text x="400" y="245" text-anchor="middle" fill="#ff1e38" font-family="Orbitron, sans-serif" font-weight="800" font-size="22" letter-spacing="6">PROJECT: ECLIPSE</text><text x="400" y="276" text-anchor="middle" fill="#a4a9b6" font-family="Rajdhani, sans-serif" font-weight="700" font-size="14" letter-spacing="5">PRE-PRODUCTION</text></svg>';
+
+            return (
+              '<article class="game-card" data-open-game="' + game.id + '">' +
+                '<div class="game-card-cover">' +
+                  artSvg +
+                  '<span class="game-card-badge">' + (isFlagship ? getReleaseBadgeLabel() : 'UPCOMING') + '</span>' +
+                  '<span class="game-card-platform">' + game.platform + '</span>' +
+                '</div>' +
+                '<div class="game-card-body">' +
+                  '<div class="game-card-dev">' + game.developer + ' • ' + game.category + '</div>' +
+                  '<h3 class="game-card-title">' + game.title + '</h3>' +
+                  '<p class="game-card-desc">' + game.description + '</p>' +
+                  '<div class="game-card-footer">' +
+                    '<span style="color:var(--text-secondary);">' + game.releaseText + '</span>' +
+                    '<span class="game-card-cta">' + (isFlagship ? 'VIEW DETAILS & RELEASE →' : 'VIEW UPDATE →') + '</span>' +
+                  '</div>' +
+                '</div>' +
+              '</article>'
+            );
+          })
+          .join('');
+      }
+
+      gameSearchInput.addEventListener('input', renderGamesLibrary);
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          filterBtns.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          currentFilter = btn.getAttribute('data-filter');
+          renderGamesLibrary();
+        });
+      });
+
+      /* ========================================================================
+         4. OFFICIAL RELEASE COUNTDOWN & UNLOCK SYSTEM
+            Exact Timestamp: 2026-12-17T12:00:00+01:00 (Algeria Time UTC+1)
+         ======================================================================== */
+      const RELEASE_TIMESTAMP = new Date('2026-12-17T12:00:00+01:00').getTime();
+
+      const releaseStatusBadge = document.getElementById('releaseStatusBadge');
+      const releaseStatusText = document.getElementById('releaseStatusText');
+      const releaseHeadline = document.getElementById('releaseHeadline');
+      const cdDays = document.getElementById('cdDays');
+      const cdHours = document.getElementById('cdHours');
+      const cdMinutes = document.getElementById('cdMinutes');
+      const cdSeconds = document.getElementById('cdSeconds');
+      const preReleaseLockArea = document.getElementById('preReleaseLockArea');
+      const postReleaseUnlockArea = document.getElementById('postReleaseUnlockArea');
+      const homeCardStatusBadge = document.getElementById('homeCardStatusBadge');
+
+      let isReleasedState = false;
+      let countdownInterval = null;
+
+      function getReleaseBadgeLabel() {
+        return Date.now() >= RELEASE_TIMESTAMP ? 'NOW AVAILABLE' : 'COMING SOON';
+      }
+
+      function padZero(num) {
+        return num < 10 ? '0' + num : String(num);
+      }
+
+      function unlockOfficialRelease() {
+        if (isReleasedState) return;
+        isReleasedState = true;
+
+        if (countdownInterval) {
+          clearInterval(countdownInterval);
+        }
+
+        cdDays.textContent = '00';
+        cdHours.textContent = '00';
+        cdMinutes.textContent = '00';
+        cdSeconds.textContent = '00';
+
+        releaseStatusBadge.classList.add('available');
+        releaseStatusText.textContent = 'NOW AVAILABLE';
+        releaseHeadline.textContent = 'THE HAUNTED HOUSE IS NOW AVAILABLE';
+
+        if (homeCardStatusBadge) {
+          homeCardStatusBadge.textContent = 'NOW AVAILABLE';
+          homeCardStatusBadge.style.borderColor = '#10b981';
+          homeCardStatusBadge.style.color = '#34d399';
+        }
+
+        preReleaseLockArea.style.display = 'none';
+        postReleaseUnlockArea.classList.add('visible');
+        renderGamesLibrary();
+      }
+
+      function updateReleaseCountdown() {
+        const now = Date.now();
+        const diff = RELEASE_TIMESTAMP - now;
+
+        if (diff <= 0) {
+          unlockOfficialRelease();
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        cdDays.textContent = padZero(days);
+        cdHours.textContent = padZero(hours);
+        cdMinutes.textContent = padZero(minutes);
+        cdSeconds.textContent = padZero(seconds);
+      }
+
+      updateReleaseCountdown();
+      if (!isReleasedState) {
+        countdownInterval = setInterval(updateReleaseCountdown, 1000);
+      }
+      renderGamesLibrary();
+
+      /* ========================================================================
+         5. COPY OFFICIAL GAME CODE TO CLIPBOARD
+         ======================================================================== */
+      const copyCodeBtn = document.getElementById('copyCodeBtn');
+      const copyFeedback = document.getElementById('copyFeedback');
+      const OFFICIAL_CODE = 'M14051701';
+
+      copyCodeBtn.addEventListener('click', function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(OFFICIAL_CODE).then(showCopiedNotice).catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+      });
+
+      function fallbackCopy() {
+        const tempInput = document.createElement('input');
+        tempInput.value = OFFICIAL_CODE;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showCopiedNotice();
+      }
+
+      function showCopiedNotice() {
+        copyFeedback.classList.add('show');
+        copyCodeBtn.textContent = 'COPIED';
+        setTimeout(function () {
+          copyFeedback.classList.remove('show');
+          copyCodeBtn.textContent = 'COPY CODE';
+        }, 3200);
+      }
+
+      /* ========================================================================
+         6. NEWS RENDERING & MODAL VIEWER
+         ======================================================================== */
+      const homeNewsContainer = document.getElementById('homeNewsContainer');
+      const newsPageGrid = document.getElementById('newsPageGrid');
+      const infoModal = document.getElementById('infoModal');
+      const modalBodyContent = document.getElementById('modalBodyContent');
+      const modalCloseBtn = document.getElementById('modalCloseBtn');
+
+      function buildNewsCards(list) {
+        return list
+          .map(function (item, idx) {
+            const accentHue = idx % 2 === 0 ? '#ff1e38' : '#b91c1c';
+            return (
+              '<article class="news-card">' +
+                '<div class="news-thumb">' +
+                  '<svg viewBox="0 0 640 360" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">' +
+                    '<rect width="640" height="360" fill="#090a0f"/>' +
+                    '<circle cx="520" cy="70" r="140" fill="' + accentHue + '" opacity="0.22"/>' +
+                    '<rect x="34" y="42" width="54" height="6" fill="' + accentHue + '"/>' +
+                    '<text x="34" y="165" fill="#ffffff" font-family="Orbitron, sans-serif" font-weight="800" font-size="22" letter-spacing="3">MALIK GAMES</text>' +
+                    '<text x="34" y="198" fill="' + accentHue + '" font-family="Rajdhani, sans-serif" font-weight="700" font-size="16" letter-spacing="4">' + item.category + '</text>' +
+                  '</svg>' +
+                '</div>' +
+                '<div class="news-body">' +
+                  '<div class="news-meta"><span>' + item.category + '</span><span>' + item.date + '</span></div>' +
+                  '<h3 class="news-title">' + item.title + '</h3>' +
+                  '<p class="news-excerpt">' + item.excerpt + '</p>' +
+                  '<button type="button" class="btn-read-more" data-news-id="' + item.id + '">READ MORE</button>' +
+                '</div>' +
+              '</article>'
+            );
+          })
+          .join('');
+      }
+
+      homeNewsContainer.innerHTML = buildNewsCards(NEWS_DATA.slice(0, 3));
+      newsPageGrid.innerHTML = buildNewsCards(NEWS_DATA);
+
+      function openModal(html) {
+        modalBodyContent.innerHTML = html;
+        infoModal.classList.add('open');
+      }
+
+      function closeModal() {
+        infoModal.classList.remove('open');
+      }
+
+      document.addEventListener('click', function (e) {
+        const newsBtn = e.target.closest('[data-news-id]');
+        if (newsBtn) {
+          const article = NEWS_DATA.find(function (n) {
+            return n.id === newsBtn.getAttribute('data-news-id');
+          });
+          if (article) {
+            openModal(
+              '<span class="tag-pill" style="margin-bottom:12px;">' + article.category + ' • ' + article.date + '</span>' +
+              '<h3 id="modalTitle" style="font-family:var(--font-display);font-size:1.55rem;margin-bottom:18px;line-height:1.3;">' + article.title + '</h3>' +
+              '<p style="color:var(--text-secondary);font-size:1.02rem;line-height:1.85;">' + article.fullContent + '</p>'
+            );
+          }
+          return;
+        }
+
+        const shotEl = e.target.closest('[data-shot]');
+        if (shotEl) {
+          const idx = Number(shotEl.getAttribute('data-shot'));
+          const shot = SCREENSHOTS_DATA[idx];
+          if (shot) {
+            openModal(
+              '<span class="tag-pill" style="margin-bottom:12px;">THE HAUNTED HOUSE // SCREENSHOT</span>' +
+              '<h3 id="modalTitle" style="font-family:var(--font-display);font-size:1.45rem;margin-bottom:14px;">' + shot.title + '</h3>' +
+              '<div style="border:1px solid var(--border-subtle);border-radius:8px;overflow:hidden;margin-bottom:16px;">' + shotEl.querySelector('svg').outerHTML + '</div>' +
+              '<p style="color:var(--text-secondary);font-size:0.98rem;">' + shot.desc + '</p>'
+            );
+          }
+        }
+      });
+
+      modalCloseBtn.addEventListener('click', closeModal);
+      infoModal.addEventListener('click', function (e) {
+        if (e.target === infoModal) closeModal();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeModal();
+      });
+
+      /* ========================================================================
+         7. CONTACT FORM VALIDATION (NO FAKE BACKEND SUBMISSION)
+         ======================================================================== */
+      const contactForm = document.getElementById('contactForm');
+      const formNotice = document.getElementById('formNotice');
+
+      contactForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const nameVal = document.getElementById('contactName').value.trim();
+        const emailVal = document.getElementById('contactEmail').value.trim();
+        const subjectVal = document.getElementById('contactSubject').value.trim();
+        const messageVal = document.getElementById('contactMessage').value.trim();
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        const validName = nameVal.length >= 2;
+        const validEmail = emailRegex.test(emailVal);
+        const validSubject = subjectVal.length >= 2;
+        const validMessage = messageVal.length >= 10;
+
+        document.getElementById('errName').classList.toggle('visible', !validName);
+        document.getElementById('errEmail').classList.toggle('visible', !validEmail);
+        document.getElementById('errSubject').classList.toggle('visible', !validSubject);
+        document.getElementById('errMessage').classList.toggle('visible', !validMessage);
+
+        if (validName && validEmail && validSubject && validMessage) {
+          formNotice.innerHTML =
+            '<strong>Validation Passed:</strong> Because this standalone HTML website runs locally without an external backend server, automated email dispatch is disabled. Please send your inquiry directly to <strong>contact@malikgames.studio</strong> or reach out via our official social channels.';
+          formNotice.classList.add('visible');
+        } else {
+          formNotice.classList.remove('visible');
+        }
+      });
+
+      /* ========================================================================
+         8. NAVBAR SCROLL STATE & BACK TO TOP
+         ======================================================================== */
+      const navbar = document.getElementById('navbar');
+      const backToTop = document.getElementById('backToTop');
+
+      window.addEventListener('scroll', function () {
+        const y = window.scrollY;
+        navbar.classList.toggle('scrolled', y > 30);
+        backToTop.classList.toggle('visible', y > 380);
+      });
+
+      backToTop.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+  </script>
+</body>
+</html>
