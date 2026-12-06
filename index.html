@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MALIK GAMES — Official Independent Video Game Studio</title>
-  <meta name="description" content="Official website of MALIK GAMES, independent video game studio. Discover THE HAUNTED HOUSE, studio news, releases, and upcoming projects." />
+  <meta name="description" content="Official website of MALIK GAMES, independent video game studio. Discover THE HAUNTED HOUSE, pre-order for $0.99 USD, studio news, releases, and upcoming projects." />
 
   <!-- Custom Embedded SVG Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2308080a'/%3E%3Crect x='2' y='2' width='60' height='60' rx='8' fill='none' stroke='%23ff1e38' stroke-width='3'/%3E%3Cpath d='M14 48V16h7l11 16 11-16h7v32h-7V28l-11 15-11-15v20z' fill='%23ffffff'/%3E%3Ccircle cx='32' cy='53' r='2.5' fill='%23ff1e38'/%3E%3C/svg%3E" />
@@ -177,7 +177,7 @@
     }
 
     /* ==========================================================================
-       3. NAVIGATION HEADER (ROCKSTAR-INSPIRED SLEEK DARK BAR)
+       3. NAVIGATION HEADER
        ========================================================================== */
     .navbar {
       position: fixed;
@@ -322,7 +322,6 @@
       transform: translateY(-1px);
     }
 
-    /* Mobile Hamburger */
     .mobile-toggle {
       display: none;
       flex-direction: column;
@@ -529,7 +528,6 @@
       border-bottom: 1px solid var(--border-subtle);
     }
 
-    /* Animated Grid & Fog Layer */
     .hero-grid-overlay {
       position: absolute;
       inset: 0;
@@ -649,7 +647,6 @@
       margin-top: 2px;
     }
 
-    /* Hero Spotlight Artwork Card */
     .hero-showcase {
       position: relative;
       background: var(--bg-card);
@@ -902,7 +899,7 @@
     }
 
     /* ==========================================================================
-       7. GAME DETAIL & OFFICIAL RELEASE SYSTEM (THE HAUNTED HOUSE)
+       7. GAME DETAIL, COUNTDOWN & PRE-ORDER SYSTEM
        ========================================================================== */
     .game-detail-panel {
       background: var(--bg-secondary);
@@ -973,7 +970,7 @@
       padding: 42px;
     }
 
-    /* OFFICIAL RELEASE & COUNTDOWN BOX */
+    /* OFFICIAL RELEASE & PRE-ORDER HUB */
     .release-hub {
       background: linear-gradient(135deg, #14161e 0%, #0b0c10 100%);
       border: 1.5px solid var(--neon-red);
@@ -1054,7 +1051,7 @@
     .release-headline {
       font-family: var(--font-display);
       font-weight: 800;
-      font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+      font-size: clamp(1.2rem, 2.5vw, 1.72rem);
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: #fff;
@@ -1077,6 +1074,12 @@
       padding: 18px 10px;
       text-align: center;
       box-shadow: inset 0 0 18px rgba(255, 30, 56, 0.08);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .countdown-unit.pulse {
+      transform: translateY(-2px);
+      border-color: var(--neon-red);
     }
 
     .countdown-num {
@@ -1098,113 +1101,167 @@
       margin-top: 6px;
     }
 
-    .release-action-area {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 18px;
+    .purchase-box {
+      max-width: 740px;
+      margin: 0 auto;
+      background: rgba(8, 9, 12, 0.88);
+      border: 1px solid rgba(255, 30, 56, 0.35);
+      border-radius: 8px;
+      padding: 24px;
       text-align: center;
     }
 
-    .btn-locked {
-      display: inline-flex;
+    .price-callout {
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      padding: 16px 36px;
-      background: #1a1c24;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 5px;
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 0.95rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: #6b7280;
-      cursor: not-allowed;
-      user-select: none;
+      gap: 12px;
+      margin-bottom: 14px;
     }
 
-    /* Post-Release Unlocked Panel (Hidden until exact timestamp) */
+    .price-amount {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.85rem;
+      color: #fff;
+      text-shadow: 0 0 14px rgba(255, 30, 56, 0.45);
+    }
+
+    .price-note {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #ff6b7d;
+      padding: 4px 10px;
+      border: 1px solid rgba(255, 30, 56, 0.4);
+      border-radius: 4px;
+      background: rgba(255, 30, 56, 0.1);
+    }
+
+    .purchase-subtext {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      max-width: 580px;
+      margin: 0 auto 20px;
+    }
+
+    .purchase-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    #paypal-button-container {
+      max-width: 360px;
+      margin: 14px auto 0;
+    }
+
+    .verify-box {
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: left;
+    }
+
+    .verify-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .verify-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 12px 14px;
+      background: #060709;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 4px;
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+    }
+
+    .verify-input:focus {
+      outline: none;
+      border-color: var(--neon-red);
+    }
+
+    .status-feedback {
+      margin-top: 14px;
+      padding: 13px 16px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .status-feedback.visible {
+      display: block;
+    }
+
+    .status-feedback.error {
+      background: rgba(255, 30, 56, 0.14);
+      border: 1px solid rgba(255, 30, 56, 0.5);
+      color: #ff8a98;
+    }
+
+    .status-feedback.info {
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(59, 130, 246, 0.45);
+      color: #93c5fd;
+    }
+
     .unlocked-panel {
       display: none;
-      width: 100%;
-      max-width: 680px;
-      background: rgba(8, 9, 12, 0.9);
-      border: 1px solid rgba(16, 185, 129, 0.45);
+      margin-top: 20px;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.5);
       border-radius: 8px;
-      padding: 26px;
+      padding: 22px;
       text-align: center;
     }
 
     .unlocked-panel.visible {
       display: block;
-      animation: pageFadeIn 0.5s ease forwards;
+      animation: pageFadeIn 0.4s ease forwards;
     }
 
-    .game-code-box {
-      margin: 18px auto 22px;
-      padding: 16px 20px;
-      background: #11131a;
+    .issued-code-box {
+      margin: 14px auto 18px;
+      padding: 14px 18px;
+      background: #090a0e;
       border: 1px dashed var(--neon-red);
       border-radius: 6px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 16px;
+      gap: 12px;
     }
 
-    .game-code-label {
+    .issued-code-label {
       font-family: var(--font-heading);
       font-weight: 700;
-      font-size: 0.85rem;
-      letter-spacing: 0.18em;
+      font-size: 0.84rem;
+      letter-spacing: 0.16em;
       color: var(--text-secondary);
       text-transform: uppercase;
     }
 
-    .game-code-value {
+    .issued-code-val {
       font-family: var(--font-display);
       font-weight: 900;
-      font-size: 1.45rem;
-      letter-spacing: 0.18em;
+      font-size: 1.35rem;
+      letter-spacing: 0.16em;
       color: var(--neon-red);
       text-shadow: 0 0 12px rgba(255, 30, 56, 0.45);
-    }
-
-    .btn-copy-code {
-      padding: 9px 18px;
-      background: rgba(255, 30, 56, 0.16);
-      border: 1px solid var(--neon-red);
-      border-radius: 4px;
-      font-family: var(--font-heading);
-      font-weight: 700;
-      font-size: 0.86rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #fff;
-      transition: all var(--transition-fast);
-    }
-
-    .btn-copy-code:hover {
-      background: var(--neon-red);
-      box-shadow: var(--neon-glow);
-    }
-
-    .copy-feedback {
-      display: none;
-      margin-top: 8px;
-      font-family: var(--font-heading);
-      font-weight: 700;
-      font-size: 0.9rem;
-      letter-spacing: 0.16em;
-      color: #34d399;
-      text-transform: uppercase;
-    }
-
-    .copy-feedback.show {
-      display: block;
     }
 
     /* Game Details Two-Column Info */
@@ -1576,8 +1633,62 @@
       transform: translateY(-2px);
     }
 
+    
+    /* Official Trailer 3D Frame inside Game Detail */
+    .trailer-box {
+      margin-bottom: 44px;
+      background: linear-gradient(135deg, #12131a 0%, #07070a 100%);
+      border: 1.5px solid var(--neon-red);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 0 30px rgba(255, 30, 56, 0.16);
+    }
+
+    .trailer-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 24px;
+      background: rgba(8, 9, 13, 0.92);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .trailer-header-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    .trailer-header-sub {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--neon-red);
+    }
+
+    .trailer-frame-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+
+    .trailer-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
     /* ==========================================================================
-       11. MODAL (NEWS READER & SCREENSHOT LIGHTBOX)
+       11. MODAL & FOOTER
        ========================================================================== */
     .modal-backdrop {
       position: fixed;
@@ -1629,9 +1740,6 @@
       background: var(--neon-red);
     }
 
-    /* ==========================================================================
-       12. FOOTER & BACK TO TOP
-       ========================================================================== */
     .footer {
       background: #040406;
       border-top: 1px solid var(--border-subtle);
@@ -1735,7 +1843,7 @@
     }
 
     /* ==========================================================================
-       13. RESPONSIVE BREAKPOINTS
+       12. RESPONSIVE BREAKPOINTS
        ========================================================================== */
     @media (max-width: 1024px) {
       .hero-inner,
@@ -1808,7 +1916,7 @@
         </ul>
       </nav>
 
-      <button class="nav-cta" data-page="games">THE HAUNTED HOUSE</button>
+      <button class="nav-cta" data-open-game="haunted-house">THE HAUNTED HOUSE</button>
 
       <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu" aria-expanded="false">
         <span></span>
@@ -1832,7 +1940,6 @@
          PAGE 1: HOME
          ====================================================================== -->
     <section id="page-home" class="page-view active">
-      <!-- Cinematic Hero -->
       <div class="hero">
         <div class="hero-grid-overlay"></div>
         <div class="container">
@@ -1853,12 +1960,12 @@
               </p>
 
               <div class="hero-actions">
-                <button class="btn-primary" data-page="games">
-                  <span>EXPLORE GAMES</span>
+                <button class="btn-primary" id="heroMainCta" data-open-game="haunted-house">
+                  <span>PRE-ORDER THE HAUNTED HOUSE ($0.99)</span>
                   <span>→</span>
                 </button>
-                <button class="btn-secondary" data-page="about">
-                  <span>OUR STUDIO</span>
+                <button class="btn-secondary" data-page="games">
+                  <span>EXPLORE GAMES</span>
                 </button>
               </div>
 
@@ -1868,12 +1975,12 @@
                   <div class="hero-stat-label">Windows Native</div>
                 </div>
                 <div>
-                  <div class="hero-stat-val">DEC <span>17</span></div>
-                  <div class="hero-stat-label">2026 Debut Launch</div>
+                  <div class="hero-stat-val">DEC <span>16</span></div>
+                  <div class="hero-stat-label">2026 Launch (UTC+1)</div>
                 </div>
                 <div>
-                  <div class="hero-stat-val">100<span>%</span></div>
-                  <div class="hero-stat-label">Independent Vision</div>
+                  <div class="hero-stat-val">$0<span>.99</span></div>
+                  <div class="hero-stat-label">Official Price USD</div>
                 </div>
               </div>
             </div>
@@ -1881,7 +1988,6 @@
             <!-- Featured Debut Showcase -->
             <div class="hero-showcase">
               <div class="hero-showcase-art">
-                <!-- Bespoke Atmospheric Horror Cover SVG -->
                 <svg viewBox="0 0 800 600" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
                   <defs>
                     <radialGradient id="moonGlow" cx="50%" cy="28%" r="45%">
@@ -1896,40 +2002,33 @@
                   </defs>
                   <rect width="800" height="600" fill="#060608" />
                   <rect width="800" height="600" fill="url(#moonGlow)" />
-                  <!-- Blood Moon -->
                   <circle cx="400" cy="165" r="76" fill="#ff1e38" opacity="0.22" />
                   <circle cx="400" cy="165" r="54" fill="#ff2a44" opacity="0.85" />
-                  <!-- Fog Bands -->
                   <ellipse cx="400" cy="490" rx="460" ry="70" fill="#1a1d26" opacity="0.55" />
-                  <!-- Haunted Mansion Silhouette -->
                   <polygon points="220,460 220,270 280,210 340,270 340,220 400,145 460,220 460,270 520,210 580,270 580,460" fill="url(#mansionGrad)" stroke="#252834" stroke-width="2" />
-                  <!-- Spire -->
                   <rect x="396" y="105" width="8" height="45" fill="#181a22" />
                   <rect x="384" y="120" width="32" height="6" fill="#181a22" />
-                  <!-- Glowing Haunted Windows -->
                   <rect x="268" y="295" width="24" height="38" rx="12" fill="#ff1e38" opacity="0.85" />
                   <rect x="508" y="295" width="24" height="38" rx="12" fill="#ff1e38" opacity="0.85" />
                   <rect x="384" y="245" width="32" height="48" rx="16" fill="#ff3b52" />
                   <rect x="380" y="375" width="40" height="85" fill="#090a0d" stroke="#ff1e38" stroke-width="2" />
-                  <!-- Dead Trees -->
                   <path d="M90 480 L110 340 L75 290 M110 340 L145 280 M690 480 L670 330 L710 275 M670 330 L635 285" stroke="#0c0d11" stroke-width="10" stroke-linecap="round" fill="none" />
-                  <!-- Ground -->
                   <rect x="0" y="460" width="800" height="140" fill="#050507" />
                   <text x="400" y="535" text-anchor="middle" fill="#ffffff" font-family="Orbitron, sans-serif" font-weight="900" font-size="34" letter-spacing="6">THE HAUNTED HOUSE</text>
-                  <text x="400" y="566" text-anchor="middle" fill="#ff1e38" font-family="Rajdhani, sans-serif" font-weight="700" font-size="16" letter-spacing="8">A MALIK GAMES ORIGINAL</text>
+                  <text x="400" y="566" text-anchor="middle" fill="#ff1e38" font-family="Rajdhani, sans-serif" font-weight="700" font-size="16" letter-spacing="8">A MALIK GAMES ORIGINAL • $0.99 USD</text>
                 </svg>
               </div>
               <div class="hero-showcase-body">
                 <div class="hero-showcase-meta">
-                  <span class="tag-pill">FEATURED RELEASE</span>
-                  <span style="font-family:var(--font-heading);font-weight:700;font-size:0.85rem;color:var(--text-secondary);letter-spacing:0.12em;">17 DEC 2026</span>
+                  <span class="tag-pill" id="heroShowcaseBadge">PRE-ORDER • $0.99 USD</span>
+                  <span style="font-family:var(--font-heading);font-weight:700;font-size:0.85rem;color:var(--text-secondary);letter-spacing:0.12em;">16 DEC 2026 • 12:00 PM UTC+1</span>
                 </div>
                 <h2 class="hero-showcase-title">THE HAUNTED HOUSE</h2>
                 <p class="hero-showcase-desc">
                   Enter a mysterious haunted house, explore dark rooms, solve challenging puzzles, discover terrifying secrets, and find a way to escape.
                 </p>
-                <button class="btn-primary" style="width:100%;" data-open-game="haunted-house">
-                  VIEW GAME &amp; RELEASE STATUS
+                <button class="btn-primary" id="heroShowcaseBtn" style="width:100%;" data-open-game="haunted-house">
+                  PRE-ORDER NOW — $0.99 USD
                 </button>
               </div>
             </div>
@@ -1949,7 +2048,6 @@
           </div>
 
           <div class="games-grid">
-            <!-- Official Flagship Game Card -->
             <article class="game-card" data-open-game="haunted-house">
               <div class="game-card-cover">
                 <svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
@@ -1962,23 +2060,22 @@
                   <rect x="0" y="410" width="800" height="90" fill="#050507" />
                   <text x="400" y="462" text-anchor="middle" fill="#fff" font-family="Orbitron, sans-serif" font-weight="800" font-size="26" letter-spacing="4">THE HAUNTED HOUSE</text>
                 </svg>
-                <span class="game-card-badge" id="homeCardStatusBadge">COMING SOON</span>
+                <span class="game-card-badge" id="homeCardStatusBadge">PRE-ORDER $0.99</span>
                 <span class="game-card-platform">WINDOWS PC</span>
               </div>
               <div class="game-card-body">
-                <div class="game-card-dev">MALIK GAMES • HORROR</div>
+                <div class="game-card-dev">MALIK GAMES • HORROR • $0.99 USD</div>
                 <h3 class="game-card-title">THE HAUNTED HOUSE</h3>
                 <p class="game-card-desc">
                   Enter a mysterious haunted house, explore dark rooms, solve challenging puzzles, discover terrifying secrets, and find a way to escape.
                 </p>
                 <div class="game-card-footer">
-                  <span style="color:var(--text-secondary);">RELEASE: 17 DEC 2026</span>
-                  <span class="game-card-cta">OPEN DETAILS →</span>
+                  <span style="color:var(--text-secondary);">RELEASE: 16 DEC 2026</span>
+                  <span class="game-card-cta" id="homeCardCta">PRE-ORDER NOW →</span>
                 </div>
               </div>
             </article>
 
-            <!-- Upcoming Project Teaser 1 -->
             <article class="game-card" data-page="news">
               <div class="game-card-cover">
                 <svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
@@ -2036,7 +2133,6 @@
             </div>
           </div>
 
-          <!-- Search & Category Filter -->
           <div class="games-toolbar">
             <div class="search-box">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -2053,7 +2149,6 @@
             </div>
           </div>
 
-          <!-- Games Grid -->
           <div class="games-grid" id="gamesLibraryGrid"></div>
 
           <!-- Full Interactive Game Detail View (THE HAUNTED HOUSE) -->
@@ -2077,90 +2172,142 @@
               </div>
               <div class="detail-banner-gradient"></div>
               <div class="detail-banner-content">
-                <span class="tag-pill">CATEGORY: HORROR</span>
+                <span class="tag-pill">CATEGORY: HORROR • $0.99 USD</span>
                 <h2 class="detail-title">THE HAUNTED HOUSE</h2>
                 <div class="detail-meta-strip">
                   <span>DEVELOPER: <strong>MALIK GAMES</strong></span>
                   <span>•</span>
                   <span>PLATFORM: <strong>WINDOWS PC</strong></span>
                   <span>•</span>
-                  <span>RELEASE: <strong>17 DECEMBER 2026 (12:00 PM UTC+1)</strong></span>
+                  <span>RELEASE: <strong>16 DECEMBER 2026 (12:00 PM UTC+1)</strong></span>
                 </div>
               </div>
             </div>
 
             <div class="detail-body">
-              <!-- OFFICIAL RELEASE SYSTEM -->
+              <!-- OFFICIAL LAUNCH & PRE-ORDER SYSTEM -->
               <div class="release-hub" id="officialReleaseHub">
                 <div class="release-hub-top">
                   <div class="release-status-badge" id="releaseStatusBadge">
                     <span class="status-dot"></span>
-                    <span id="releaseStatusText">COMING SOON</span>
+                    <span id="releaseStatusText">PRE-ORDER OPEN</span>
                   </div>
                   <div class="release-date-info">
-                    OFFICIAL LAUNCH: <strong>17 DECEMBER 2026 — 12:00 PM ALGERIA TIME (UTC+1)</strong>
+                    OFFICIAL LAUNCH: <strong>16 DECEMBER 2026 — 12:00 PM ALGERIA TIME (UTC+1)</strong>
                   </div>
                 </div>
 
-                <h3 class="release-headline" id="releaseHeadline">THE HAUNTED HOUSE IS COMING SOON</h3>
+                <h3 class="release-headline" id="releaseHeadline">THE HAUNTED HOUSE — OFFICIAL LAUNCH IN ALGERIA TIME (UTC+1)</h3>
 
-                <!-- Live Countdown Timer -->
-                <div class="countdown-grid" id="countdownGrid">
-                  <div class="countdown-unit">
+                <!-- Live Countdown Timer (Days, Hours, Minutes, Seconds) -->
+                <div class="countdown-grid" id="countdownGrid" aria-live="polite">
+                  <div class="countdown-unit" id="unitDays">
                     <div class="countdown-num" id="cdDays">00</div>
                     <div class="countdown-label">DAYS</div>
                   </div>
-                  <div class="countdown-unit">
+                  <div class="countdown-unit" id="unitHours">
                     <div class="countdown-num" id="cdHours">00</div>
                     <div class="countdown-label">HOURS</div>
                   </div>
-                  <div class="countdown-unit">
+                  <div class="countdown-unit" id="unitMinutes">
                     <div class="countdown-num" id="cdMinutes">00</div>
                     <div class="countdown-label">MINUTES</div>
                   </div>
-                  <div class="countdown-unit">
+                  <div class="countdown-unit" id="unitSeconds">
                     <div class="countdown-num" id="cdSeconds">00</div>
                     <div class="countdown-label">SECONDS</div>
                   </div>
                 </div>
 
-                <!-- Pre-Release Locked State -->
-                <div class="release-action-area" id="preReleaseLockArea">
-                  <button type="button" class="btn-locked" disabled aria-disabled="true">
-                    <span>🔒 DOWNLOAD LOCKED</span>
-                  </button>
-                  <p style="font-size:0.86rem;color:var(--text-muted);max-width:540px;">
-                    The download link and official activation code will automatically unlock on December 17, 2026 at 12:00 PM Algeria Time (UTC+1).
-                  </p>
-                </div>
-
-                <!-- Post-Release Unlocked Panel (Revealed at exact timestamp) -->
-                <div class="unlocked-panel" id="postReleaseUnlockArea">
-                  <p style="font-family:var(--font-heading);font-weight:700;letter-spacing:0.15em;color:#34d399;text-transform:uppercase;margin-bottom:6px;">
-                    OFFICIAL RELEASE UNLOCKED — READY FOR WINDOWS PC
-                  </p>
-
-                  <div class="game-code-box">
-                    <span class="game-code-label">OFFICIAL GAME CODE:</span>
-                    <span class="game-code-value" id="officialGameCode">M14051701</span>
-                    <button type="button" class="btn-copy-code" id="copyCodeBtn">COPY CODE</button>
+                <!-- Pre-Order / Purchase & Post-Purchase Code + Download Box -->
+                <div class="purchase-box">
+                  <div class="price-callout">
+                    <span class="price-amount">$0.99 USD</span>
+                    <span class="price-note" id="pricePhaseLabel">PRE-ORDER PRICE • WINDOWS PC</span>
                   </div>
-                  <div class="copy-feedback" id="copyFeedback">CODE COPIED SUCCESSFULLY</div>
 
-                  <a
-                    id="officialDownloadBtn"
-                    href="https://download851.mediafire.com/jzlx5h8q6qhg3k1LwiztBxR0O7htRnoRMDs53i4HEZ40DIF6j7TRjauwH_jQ9Qd2Ccz646LbXXvV9aGIELNizKjtmwHDGgkrcw0CMV_VF3iZbCiEiZ96I6kf4bUuywFUzf1vACuKSyeHax_rxHT2Xvv5Jo3rrqqs8sUy2E4a6g4m2Xk/hiala040erd1h61/The+Haunted+House.zip"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn-primary"
-                    style="margin-top:10px;"
-                  >
-                    DOWNLOAD THE HAUNTED HOUSE
-                  </a>
+                  <p class="purchase-subtext" id="purchaseSubtext">
+                    1. Purchase <strong>THE HAUNTED HOUSE</strong> ($0.99 USD) securely via PayPal Checkout (we never ask for your PayPal password on this site).<br />
+                    2. Your purchase is recorded and reserved until the official launch on <strong>16 December 2026 (12:00 PM UTC+1)</strong>.<br />
+                    3. Once the game releases, return and verify your order to download the game directly—<strong>no activation codes required</strong>.
+                  </p>
+
+                  <div class="purchase-actions">
+                    <button type="button" class="btn-primary" id="mainPurchaseBtn">
+                      PRE-ORDER NOW — $0.99 USD
+                    </button>
+                  </div>
+
+                  <!-- PayPal JS SDK container (rendered when backend server provides PAYPAL_CLIENT_ID) -->
+                  <div id="paypal-button-container"></div>
+
+                  <!-- Check Order / Download After Official Release -->
+                  <div class="verify-box">
+                    <label for="orderLookupInput" style="font-family:var(--font-heading);font-weight:700;font-size:0.86rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-secondary);">
+                      ALREADY PURCHASED? ENTER YOUR PAYPAL ORDER ID TO CHECK STATUS OR DOWNLOAD (AVAILABLE AFTER LAUNCH):
+                    </label>
+                    <div class="verify-row">
+                      <input
+                        type="text"
+                        id="orderLookupInput"
+                        class="verify-input"
+                        placeholder="Enter PayPal Order ID"
+                        autocomplete="off"
+                      />
+                      <button type="button" class="btn-secondary" id="lookupOrderBtn">
+                        VERIFY &amp; DOWNLOAD
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="status-feedback" id="paymentStatusFeedback" role="status"></div>
+
+                  <!-- Post-Purchase Panel: Shows purchase confirmation; enables direct download without activation codes once released -->
+                  <div class="unlocked-panel" id="verifiedDownloadPanel">
+                    <p style="font-family:var(--font-heading);font-weight:700;letter-spacing:0.15em;color:#34d399;text-transform:uppercase;margin-bottom:8px;">
+                      PAYMENT VERIFIED — ORDER CONFIRMED (NO ACTIVATION CODE NEEDED)
+                    </p>
+                    <p id="verifiedReceiptText" style="font-size:0.88rem;color:var(--text-secondary);margin-bottom:14px;"></p>
+
+                    <p id="postReleaseDownloadNote" style="font-size:0.88rem;color:var(--text-secondary);margin-bottom:16px;">
+                      Your copy of <strong>THE HAUNTED HOUSE</strong> is secured. Once the official release arrives on <strong>16 December 2026 at 12:00 PM (UTC+1)</strong>, the download button will unlock here with no activation codes required.
+                    </p>
+
+                    <a
+                      id="verifiedDownloadLink"
+                      href="#"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn-primary"
+                      style="display:none;"
+                    >
+                      DOWNLOAD THE HAUNTED HOUSE (.ZIP)
+                    </a>
+                  </div>
                 </div>
               </div>
 
-              <!-- Game Overview, Features & System Requirements -->
+              <!-- OFFICIAL 3D TRAILER IN GAME SECTION -->
+              <div class="trailer-box" id="officialTrailerSection">
+                <div class="trailer-header">
+                  <div>
+                    <span class="trailer-header-sub">OFFICIAL TRAILER // 3D SHOWCASE</span>
+                    <h3 class="trailer-header-title">THE HAUNTED HOUSE — OFFICIAL TRAILER</h3>
+                  </div>
+                  <button type="button" class="btn-secondary" id="replayTrailerBtn" style="padding:9px 18px;font-size:0.86rem;">
+                    REPLAY TRAILER ↻
+                  </button>
+                </div>
+                <div class="trailer-frame-wrap">
+                  <iframe
+                    id="officialTrailerFrame"
+                    title="THE HAUNTED HOUSE — Official Trailer — MALIK GAMES"
+                    allow="autoplay; fullscreen"
+                  ></iframe>
+                </div>
+              </div>
+
+                            <!-- Game Overview, Features & System Requirements -->
               <div class="detail-grid">
                 <div>
                   <h3 class="detail-block-title">ABOUT THE GAME</h3>
@@ -2187,7 +2334,8 @@
                     <div class="spec-row"><span class="spec-key">Developer</span><span class="spec-val">MALIK GAMES</span></div>
                     <div class="spec-row"><span class="spec-key">Genre</span><span class="spec-val">HORROR</span></div>
                     <div class="spec-row"><span class="spec-key">Platform</span><span class="spec-val">WINDOWS PC</span></div>
-                    <div class="spec-row"><span class="spec-key">Release Date</span><span class="spec-val">17 DECEMBER 2026</span></div>
+                    <div class="spec-row"><span class="spec-key">Price</span><span class="spec-val">$0.99 USD</span></div>
+                    <div class="spec-row"><span class="spec-key">Release Date</span><span class="spec-val">16 DECEMBER 2026</span></div>
                     <div class="spec-row"><span class="spec-key">Release Time</span><span class="spec-val">12:00 PM (UTC+1)</span></div>
                   </div>
 
@@ -2324,7 +2472,7 @@
               <div class="about-card-num">05 // ROADMAP</div>
               <h3>OUR FUTURE PROJECTS</h3>
               <p>
-                Following the official December 17, 2026 release of <strong>THE HAUNTED HOUSE</strong>, MALIK GAMES will expand its universe with post-launch updates and begin full production on our next PC title, <em>Project: Eclipse</em>.
+                Following the official December 16, 2026 release of <strong>THE HAUNTED HOUSE</strong>, MALIK GAMES will expand its universe with post-launch updates and begin full production on our next PC title, <em>Project: Eclipse</em>.
               </p>
             </div>
           </div>
@@ -2346,7 +2494,6 @@
           </div>
 
           <div class="contact-layout">
-            <!-- Validated Contact Form -->
             <div class="contact-form-card">
               <h3 class="detail-block-title">SEND A MESSAGE</h3>
               <p style="color:var(--text-secondary);font-size:0.94rem;margin-bottom:24px;">
@@ -2384,7 +2531,6 @@
               </form>
             </div>
 
-            <!-- Studio Contact Information & Social Channels -->
             <div class="contact-info-card">
               <h3 class="detail-block-title">STUDIO INFORMATION</h3>
               <div class="spec-card" style="margin-bottom:26px;">
@@ -2452,8 +2598,8 @@
         <div>
           <h4 class="footer-heading">FEATURED TITLE</h4>
           <ul class="footer-links">
-            <li><button type="button" data-open-game="haunted-house">THE HAUNTED HOUSE (PC)</button></li>
-            <li><span style="color:var(--text-muted);font-size:0.85rem;">Launch: 17 Dec 2026 • 12:00 PM UTC+1</span></li>
+            <li><button type="button" data-open-game="haunted-house">THE HAUNTED HOUSE ($0.99 USD)</button></li>
+            <li><span style="color:var(--text-muted);font-size:0.85rem;">Launch: 16 Dec 2026 • 12:00 PM UTC+1</span></li>
           </ul>
         </div>
       </div>
@@ -2483,7 +2629,8 @@
           filterTag: 'HORROR',
           platform: 'WINDOWS PC',
           developer: 'MALIK GAMES',
-          releaseText: '17 DECEMBER 2026',
+          priceLabel: '$0.99 USD',
+          releaseText: '16 DECEMBER 2026',
           description: 'Enter a mysterious haunted house, explore dark rooms, solve challenging puzzles, discover terrifying secrets, and find a way to escape.'
         },
         {
@@ -2493,6 +2640,7 @@
           filterTag: 'UPCOMING',
           platform: 'WINDOWS PC',
           developer: 'MALIK GAMES',
+          priceLabel: 'TBA',
           releaseText: 'IN DEVELOPMENT',
           description: 'An upcoming atmospheric thriller from MALIK GAMES currently in early pre-production. Official reveal scheduled after The Haunted House launch.'
         }
@@ -2502,10 +2650,10 @@
         {
           id: 'news-1',
           category: 'RELEASE ANNOUNCEMENT',
-          date: 'NOVEMBER 2026',
-          title: 'THE HAUNTED HOUSE OFFICIAL RELEASE DATE & TIME CONFIRMED',
-          excerpt: 'MALIK GAMES officially announces that THE HAUNTED HOUSE will launch on Windows PC on December 17, 2026 at 12:00 PM Algeria Time (UTC+1).',
-          fullContent: 'MALIK GAMES is proud to confirm the global Windows PC launch schedule for our debut horror title, THE HAUNTED HOUSE. Players will be able to unlock the official download and activation code directly on this website on December 17, 2026 at exactly 12:00 PM Algeria Time (UTC+1). Prepare to step inside the manor, solve intricate environmental puzzles, and uncover what lurks behind locked doors.'
+          date: 'DECEMBER 2026',
+          title: 'THE HAUNTED HOUSE PRE-ORDERS OPEN FOR $0.99 USD',
+          excerpt: 'THE HAUNTED HOUSE officially launches on December 16, 2026 at 12:00 PM Algeria Time (UTC+1). Pre-order now for $0.99 USD with direct download after release and no activation codes.',
+          fullContent: 'MALIK GAMES is ready to launch THE HAUNTED HOUSE on Windows PC on December 16, 2026 at 12:00 PM Algeria Time (UTC+1) for $0.99 USD. Visitors can pre-order before release and automatically switch to BUY NOW once the countdown reaches zero.'
         },
         {
           id: 'news-2',
@@ -2580,7 +2728,6 @@
           }
         });
 
-        // Close mobile drawer if open
         mobileDrawer.classList.remove('open');
         mobileToggle.classList.remove('open');
         mobileToggle.setAttribute('aria-expanded', 'false');
@@ -2626,7 +2773,299 @@
       });
 
       /* ========================================================================
-         3. RENDER GAMES LIBRARY & SEARCH / FILTER
+         3. LIVE COUNTDOWN & PRE-ORDER / BUY NOW STATE
+            Target: December 16, 2026 at 12:00 PM Algeria Time (Africa/Algiers, UTC+1)
+         ======================================================================== */
+      const RELEASE_TIMESTAMP = new Date('2026-12-16T12:00:00+01:00').getTime();
+      const PAYPAL_ME_FALLBACK = 'https://paypal.me/AbdelMalikDelenda/0.99';
+
+      const releaseStatusBadge = document.getElementById('releaseStatusBadge');
+      const releaseStatusText = document.getElementById('releaseStatusText');
+      const releaseHeadline = document.getElementById('releaseHeadline');
+      const cdDays = document.getElementById('cdDays');
+      const cdHours = document.getElementById('cdHours');
+      const cdMinutes = document.getElementById('cdMinutes');
+      const cdSeconds = document.getElementById('cdSeconds');
+      const unitSeconds = document.getElementById('unitSeconds');
+
+      const mainPurchaseBtn = document.getElementById('mainPurchaseBtn');
+      const pricePhaseLabel = document.getElementById('pricePhaseLabel');
+      const heroMainCta = document.getElementById('heroMainCta');
+      const heroShowcaseBadge = document.getElementById('heroShowcaseBadge');
+      const heroShowcaseBtn = document.getElementById('heroShowcaseBtn');
+      const homeCardStatusBadge = document.getElementById('homeCardStatusBadge');
+      const homeCardCta = document.getElementById('homeCardCta');
+
+      const statusFeedback = document.getElementById('paymentStatusFeedback');
+      const verifiedDownloadPanel = document.getElementById('verifiedDownloadPanel');
+      const verifiedReceiptText = document.getElementById('verifiedReceiptText');
+      const verifiedDownloadLink = document.getElementById('verifiedDownloadLink');
+      const postReleaseDownloadNote = document.getElementById('postReleaseDownloadNote');
+
+      let isReleasedNow = false;
+      let paypalSdkLoaded = false;
+      let verifiedOrderData = null;
+
+      function isAfterRelease() {
+        return Date.now() >= RELEASE_TIMESTAMP;
+      }
+
+      function padZero(num) {
+        return num < 10 ? '0' + num : String(num);
+      }
+
+      function showStatusMessage(type, text) {
+        statusFeedback.className = 'status-feedback visible ' + type;
+        statusFeedback.textContent = text;
+      }
+
+      const DIRECT_DOWNLOAD_URL = 'https://download939.mediafire.com/m9fgmvdglxvgzUCu11kDyd45J8QLtQfzfDQNBDSY2G7yl0SWFQwOYNGMgNk020PJBCKdl8UFfvofxmQ9M6BJawJni00ZczDzYR0qiSMSq47BW_n-cuwMWOp8cZ-QGAWv0f6i8T3KBzC2STnQ0sspK2kcoCdUL_1RvSpdQvQPHNdEGzE/fjhb0rgyopmualz/THE+HAUNTED+HOUSE.zip';
+
+      function syncDownloadAvailability() {
+        if (!verifiedOrderData) return;
+        const released = isAfterRelease();
+        const finalUrl = verifiedOrderData.downloadUrl || DIRECT_DOWNLOAD_URL;
+        if (released && finalUrl) {
+          verifiedDownloadLink.setAttribute('href', finalUrl);
+          verifiedDownloadLink.style.display = 'inline-flex';
+          if (postReleaseDownloadNote) {
+            postReleaseDownloadNote.innerHTML = 'The game is now released! Click below to download <strong>THE HAUNTED HOUSE.zip</strong> directly — <strong>no activation codes required</strong>.';
+          }
+        } else {
+          verifiedDownloadLink.style.display = 'none';
+          verifiedDownloadLink.setAttribute('href', '#');
+          if (postReleaseDownloadNote) {
+            postReleaseDownloadNote.innerHTML = 'Your purchase is confirmed. Download will unlock automatically once the official release arrives on <strong>16 December 2026 at 12:00 PM (UTC+1)</strong> — <strong>no activation codes required</strong>.';
+          }
+        }
+      }
+
+      function syncPurchaseLabels() {
+        const released = isAfterRelease();
+        const actionLabel = released ? 'BUY NOW' : 'PRE-ORDER NOW';
+
+        mainPurchaseBtn.textContent = actionLabel + ' — $0.99 USD';
+        pricePhaseLabel.textContent = (released ? 'RELEASE PRICE • $0.99 USD' : 'PRE-ORDER PRICE • $0.99 USD') + ' • WINDOWS PC';
+
+        if (heroMainCta) {
+          heroMainCta.innerHTML = '<span>' + (released ? 'BUY THE HAUNTED HOUSE ($0.99)' : 'PRE-ORDER THE HAUNTED HOUSE ($0.99)') + '</span><span>→</span>';
+        }
+        if (heroShowcaseBadge) {
+          heroShowcaseBadge.textContent = released ? 'AVAILABLE • $0.99 USD' : 'PRE-ORDER • $0.99 USD';
+        }
+        if (heroShowcaseBtn) {
+          heroShowcaseBtn.textContent = actionLabel + ' — $0.99 USD';
+        }
+        if (homeCardStatusBadge) {
+          homeCardStatusBadge.textContent = released ? 'BUY $0.99' : 'PRE-ORDER $0.99';
+        }
+        if (homeCardCta) {
+          homeCardCta.textContent = actionLabel + ' →';
+        }
+        syncDownloadAvailability();
+      }
+
+      function applyReleasedState() {
+        if (isReleasedNow) {
+          syncDownloadAvailability();
+          return;
+        }
+        isReleasedNow = true;
+
+        cdDays.textContent = '00';
+        cdHours.textContent = '00';
+        cdMinutes.textContent = '00';
+        cdSeconds.textContent = '00';
+
+        releaseStatusBadge.classList.add('available');
+        releaseStatusText.textContent = 'NOW AVAILABLE';
+        releaseHeadline.textContent = 'THE HAUNTED HOUSE IS NOW AVAILABLE!';
+        syncPurchaseLabels();
+      }
+
+      function updateCountdown() {
+        const now = Date.now();
+        const diff = RELEASE_TIMESTAMP - now;
+
+        if (diff <= 0) {
+          applyReleasedState();
+          return;
+        }
+
+        releaseStatusBadge.classList.remove('available');
+        releaseStatusText.textContent = 'PRE-ORDER OPEN';
+        releaseHeadline.textContent = 'THE HAUNTED HOUSE — OFFICIAL LAUNCH IN ALGERIA TIME (UTC+1)';
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        cdDays.textContent = padZero(days);
+        cdHours.textContent = padZero(hours);
+        cdMinutes.textContent = padZero(minutes);
+        cdSeconds.textContent = padZero(seconds);
+
+        unitSeconds.classList.add('pulse');
+        setTimeout(function () {
+          unitSeconds.classList.remove('pulse');
+        }, 180);
+
+        syncPurchaseLabels();
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      /* ========================================================================
+         4. SERVER-SIDE PAYPAL CHECKOUT & RELEASE-GATED DIRECT DOWNLOAD (NO CODES)
+         ======================================================================== */
+      function handleVerifiedOrder(downloadUrl, message) {
+        verifiedOrderData = {
+          downloadUrl: downloadUrl || DIRECT_DOWNLOAD_URL,
+          message: message || ''
+        };
+        verifiedReceiptText.textContent = verifiedOrderData.message;
+        verifiedDownloadPanel.classList.add('visible');
+        statusFeedback.classList.remove('visible');
+        syncDownloadAvailability();
+
+        if (!isAfterRelease()) {
+          showStatusMessage(
+            'info',
+            'Order confirmed! Because THE HAUNTED HOUSE is in pre-order, direct download (with no activation codes) will unlock on 16 December 2026 at 12:00 PM (UTC+1).'
+          );
+        }
+      }
+
+      async function initPayPalCheckout() {
+        try {
+          const cfgRes = await fetch('/api/config');
+          if (!cfgRes.ok) return;
+          const cfg = await cfgRes.json();
+          if (!cfg.paypalClientId || paypalSdkLoaded) return;
+
+          paypalSdkLoaded = true;
+          const script = document.createElement('script');
+          script.src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(cfg.paypalClientId) + '&currency=USD&intent=capture';
+          script.onload = function () {
+            if (!window.paypal || !document.getElementById('paypal-button-container')) return;
+            window.paypal.Buttons({
+              createOrder: async function () {
+                const res = await fetch('/api/paypal/create-order', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ gameId: 'haunted-house' })
+                });
+                const data = await res.json();
+                if (!res.ok || !data.orderId) {
+                  throw new Error(data.error || 'Could not initiate PayPal order.');
+                }
+                return data.orderId;
+              },
+              onApprove: async function (data) {
+                const res = await fetch('/api/paypal/capture-order', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ orderId: data.orderID })
+                });
+                const result = await res.json();
+                if (res.ok && result.verified) {
+                  handleVerifiedOrder(
+                    result.downloadUrl,
+                    'PayPal Order ' + result.orderId + ' verified (' + result.amount + ' ' + result.currency + '). No activation code required.'
+                  );
+                } else {
+                  showStatusMessage('error', result.error || 'Payment verification failed.');
+                }
+              },
+              onError: function () {
+                showStatusMessage('error', 'PayPal Checkout encountered an error. No access was granted.');
+              }
+            }).render('#paypal-button-container');
+          };
+          document.body.appendChild(script);
+        } catch (_err) {
+          // Static preview mode when backend server is not running
+        }
+      }
+
+      initPayPalCheckout();
+
+      mainPurchaseBtn.addEventListener('click', async function () {
+        const phase = isAfterRelease() ? 'BUY NOW' : 'PRE-ORDER';
+        try {
+          const res = await fetch('/api/paypal/create-order', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ gameId: 'haunted-house', phase: phase })
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (data.approveUrl) {
+              window.open(data.approveUrl, '_blank', 'noopener,noreferrer');
+              if (data.orderId) {
+                showStatusMessage(
+                  'info',
+                  'PayPal Order ' + data.orderId + ' created for $0.99 USD. Complete approval in PayPal; once the game launches on 16 Dec 2026 (12:00 PM UTC+1), enter your Order ID below to download directly with no activation codes.'
+                );
+                return;
+              }
+            }
+          }
+        } catch (_e) {
+          // Fallback to official PayPal.me link
+        }
+
+        window.open(PAYPAL_ME_FALLBACK, '_blank', 'noopener,noreferrer');
+        showStatusMessage(
+          'info',
+          'Redirected to PayPal ($0.99 USD). Once payment is confirmed and the game launches on 16 Dec 2026 (12:00 PM UTC+1), verified buyers can download directly without activation codes.'
+        );
+      });
+
+      const orderLookupInput = document.getElementById('orderLookupInput');
+      const lookupOrderBtn = document.getElementById('lookupOrderBtn');
+
+      lookupOrderBtn.addEventListener('click', async function () {
+        const orderId = (orderLookupInput.value || '').trim();
+        if (!orderId) {
+          showStatusMessage('error', 'Please enter your verified PayPal Order ID.');
+          return;
+        }
+
+        if (!isAfterRelease()) {
+          showStatusMessage(
+            'info',
+            'THE HAUNTED HOUSE has not released yet. Direct downloads (with no activation codes) open on 16 December 2026 at 12:00 PM Algeria Time (UTC+1).'
+          );
+        }
+
+        try {
+          const res = await fetch('/api/order/lookup', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ orderId: orderId })
+          });
+          const data = await res.json();
+          if (res.ok && data.verified) {
+            handleVerifiedOrder(
+              data.downloadUrl,
+              'Verified PayPal Order ' + data.orderId + ' ($0.99 USD) — No activation code required.'
+            );
+          } else {
+            showStatusMessage('error', data.error || 'Order ID could not be verified.');
+          }
+        } catch (_err) {
+          showStatusMessage(
+            'error',
+            'Server verification endpoint unreachable. Run the Node.js backend (node server.js) so PayPal orders and release-gated downloads are verified securely.'
+          );
+        }
+      });
+
+      /* ========================================================================
+         5. GAMES LIBRARY RENDERING, SEARCH & FILTER
          ======================================================================== */
       const gamesLibraryGrid = document.getElementById('gamesLibraryGrid');
       const gameSearchInput = document.getElementById('gameSearchInput');
@@ -2651,9 +3090,13 @@
           return;
         }
 
+        const released = isAfterRelease();
+
         gamesLibraryGrid.innerHTML = filtered
           .map(function (game) {
             const isFlagship = game.id === 'haunted-house';
+            const badgeText = isFlagship ? (released ? 'BUY $0.99' : 'PRE-ORDER $0.99') : 'UPCOMING';
+            const ctaText = isFlagship ? (released ? 'BUY NOW ($0.99) →' : 'PRE-ORDER NOW ($0.99) →') : 'VIEW UPDATE →';
             const artSvg = isFlagship
               ? '<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="500" fill="#07080b"/><circle cx="400" cy="145" r="55" fill="#ff1e38" opacity="0.82"/><polygon points="240,410 240,235 300,180 350,235 350,185 400,120 450,185 450,235 500,180 560,235 560,410" fill="#13151d" stroke="#2c3040" stroke-width="2"/><rect x="285" y="255" width="22" height="34" rx="10" fill="#ff1e38"/><rect x="493" y="255" width="22" height="34" rx="10" fill="#ff1e38"/><rect x="386" y="210" width="28" height="42" rx="14" fill="#ff475c"/><rect x="0" y="410" width="800" height="90" fill="#050507"/><text x="400" y="462" text-anchor="middle" fill="#fff" font-family="Orbitron, sans-serif" font-weight="800" font-size="26" letter-spacing="4">THE HAUNTED HOUSE</text></svg>'
               : '<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="500" fill="#08090e"/><circle cx="400" cy="250" r="130" fill="none" stroke="#ff1e38" stroke-width="2" stroke-dasharray="10 8" opacity="0.65"/><text x="400" y="245" text-anchor="middle" fill="#ff1e38" font-family="Orbitron, sans-serif" font-weight="800" font-size="22" letter-spacing="6">PROJECT: ECLIPSE</text><text x="400" y="276" text-anchor="middle" fill="#a4a9b6" font-family="Rajdhani, sans-serif" font-weight="700" font-size="14" letter-spacing="5">PRE-PRODUCTION</text></svg>';
@@ -2662,7 +3105,7 @@
               '<article class="game-card" data-open-game="' + game.id + '">' +
                 '<div class="game-card-cover">' +
                   artSvg +
-                  '<span class="game-card-badge">' + (isFlagship ? getReleaseBadgeLabel() : 'UPCOMING') + '</span>' +
+                  '<span class="game-card-badge">' + badgeText + '</span>' +
                   '<span class="game-card-platform">' + game.platform + '</span>' +
                 '</div>' +
                 '<div class="game-card-body">' +
@@ -2671,7 +3114,7 @@
                   '<p class="game-card-desc">' + game.description + '</p>' +
                   '<div class="game-card-footer">' +
                     '<span style="color:var(--text-secondary);">' + game.releaseText + '</span>' +
-                    '<span class="game-card-cta">' + (isFlagship ? 'VIEW DETAILS & RELEASE →' : 'VIEW UPDATE →') + '</span>' +
+                    '<span class="game-card-cta">' + ctaText + '</span>' +
                   '</div>' +
                 '</div>' +
               '</article>'
@@ -2691,121 +3134,7 @@
         });
       });
 
-      /* ========================================================================
-         4. OFFICIAL RELEASE COUNTDOWN & UNLOCK SYSTEM
-            Exact Timestamp: 2026-12-17T12:00:00+01:00 (Algeria Time UTC+1)
-         ======================================================================== */
-      const RELEASE_TIMESTAMP = new Date('2026-12-17T12:00:00+01:00').getTime();
-
-      const releaseStatusBadge = document.getElementById('releaseStatusBadge');
-      const releaseStatusText = document.getElementById('releaseStatusText');
-      const releaseHeadline = document.getElementById('releaseHeadline');
-      const cdDays = document.getElementById('cdDays');
-      const cdHours = document.getElementById('cdHours');
-      const cdMinutes = document.getElementById('cdMinutes');
-      const cdSeconds = document.getElementById('cdSeconds');
-      const preReleaseLockArea = document.getElementById('preReleaseLockArea');
-      const postReleaseUnlockArea = document.getElementById('postReleaseUnlockArea');
-      const homeCardStatusBadge = document.getElementById('homeCardStatusBadge');
-
-      let isReleasedState = false;
-      let countdownInterval = null;
-
-      function getReleaseBadgeLabel() {
-        return Date.now() >= RELEASE_TIMESTAMP ? 'NOW AVAILABLE' : 'COMING SOON';
-      }
-
-      function padZero(num) {
-        return num < 10 ? '0' + num : String(num);
-      }
-
-      function unlockOfficialRelease() {
-        if (isReleasedState) return;
-        isReleasedState = true;
-
-        if (countdownInterval) {
-          clearInterval(countdownInterval);
-        }
-
-        cdDays.textContent = '00';
-        cdHours.textContent = '00';
-        cdMinutes.textContent = '00';
-        cdSeconds.textContent = '00';
-
-        releaseStatusBadge.classList.add('available');
-        releaseStatusText.textContent = 'NOW AVAILABLE';
-        releaseHeadline.textContent = 'THE HAUNTED HOUSE IS NOW AVAILABLE';
-
-        if (homeCardStatusBadge) {
-          homeCardStatusBadge.textContent = 'NOW AVAILABLE';
-          homeCardStatusBadge.style.borderColor = '#10b981';
-          homeCardStatusBadge.style.color = '#34d399';
-        }
-
-        preReleaseLockArea.style.display = 'none';
-        postReleaseUnlockArea.classList.add('visible');
-        renderGamesLibrary();
-      }
-
-      function updateReleaseCountdown() {
-        const now = Date.now();
-        const diff = RELEASE_TIMESTAMP - now;
-
-        if (diff <= 0) {
-          unlockOfficialRelease();
-          return;
-        }
-
-        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-        const minutes = Math.floor((diff / (1000 * 60)) % 60);
-        const seconds = Math.floor((diff / 1000) % 60);
-
-        cdDays.textContent = padZero(days);
-        cdHours.textContent = padZero(hours);
-        cdMinutes.textContent = padZero(minutes);
-        cdSeconds.textContent = padZero(seconds);
-      }
-
-      updateReleaseCountdown();
-      if (!isReleasedState) {
-        countdownInterval = setInterval(updateReleaseCountdown, 1000);
-      }
       renderGamesLibrary();
-
-      /* ========================================================================
-         5. COPY OFFICIAL GAME CODE TO CLIPBOARD
-         ======================================================================== */
-      const copyCodeBtn = document.getElementById('copyCodeBtn');
-      const copyFeedback = document.getElementById('copyFeedback');
-      const OFFICIAL_CODE = 'M14051701';
-
-      copyCodeBtn.addEventListener('click', function () {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(OFFICIAL_CODE).then(showCopiedNotice).catch(fallbackCopy);
-        } else {
-          fallbackCopy();
-        }
-      });
-
-      function fallbackCopy() {
-        const tempInput = document.createElement('input');
-        tempInput.value = OFFICIAL_CODE;
-        document.body.appendChild(tempInput);
-        tempInput.select();
-        document.execCommand('copy');
-        document.body.removeChild(tempInput);
-        showCopiedNotice();
-      }
-
-      function showCopiedNotice() {
-        copyFeedback.classList.add('show');
-        copyCodeBtn.textContent = 'COPIED';
-        setTimeout(function () {
-          copyFeedback.classList.remove('show');
-          copyCodeBtn.textContent = 'COPY CODE';
-        }, 3200);
-      }
 
       /* ========================================================================
          6. NEWS RENDERING & MODAL VIEWER
@@ -2895,7 +3224,7 @@
       });
 
       /* ========================================================================
-         7. CONTACT FORM VALIDATION (NO FAKE BACKEND SUBMISSION)
+         7. CONTACT FORM VALIDATION
          ======================================================================== */
       const contactForm = document.getElementById('contactForm');
       const formNotice = document.getElementById('formNotice');
@@ -2922,12 +3251,46 @@
 
         if (validName && validEmail && validSubject && validMessage) {
           formNotice.innerHTML =
-            '<strong>Validation Passed:</strong> Because this standalone HTML website runs locally without an external backend server, automated email dispatch is disabled. Please send your inquiry directly to <strong>contact@malikgames.studio</strong> or reach out via our official social channels.';
+            '<strong>Validation Passed:</strong> Your message has been validated. Please send your inquiry directly to <strong>contact@malikgames.studio</strong> or reach out via our official channels.';
           formNotice.classList.add('visible');
         } else {
           formNotice.classList.remove('visible');
         }
       });
+
+
+      /* ========================================================================
+         OFFICIAL 3D TRAILER IN GAME SECTION
+         ======================================================================== */
+      const officialTrailerFrame = document.getElementById('officialTrailerFrame');
+      const replayTrailerBtn = document.getElementById('replayTrailerBtn');
+      const TRAILER_B64 = "PCFET0NUWVBFIGh0bWw+CjxodG1sIGxhbmc9ImVuIj48aGVhZD48bWV0YSBjaGFyc2V0PSJVVEYtOCI+CjxtZXRhIG5hbWU9InZpZXdwb3J0IiBjb250ZW50PSJ3aWR0aD1kZXZpY2Utd2lkdGgsIGluaXRpYWwtc2NhbGU9MSwgdmlld3BvcnQtZml0PWNvdmVyIj4KPHRpdGxlPlRIRSBIQVVOVEVEIEhPVVNFIOKAlCBPZmZpY2lhbCBUcmFpbGVyIOKAlCBNQUxJSyBHQU1FUzwvdGl0bGU+CjxsaW5rIHJlbD0icHJlY29ubmVjdCIgaHJlZj0iaHR0cHM6Ly9mb250cy5nb29nbGVhcGlzLmNvbSI+PGxpbmsgcmVsPSJzdHlsZXNoZWV0IiBocmVmPSJodHRwczovL2ZvbnRzLmdvb2dsZWFwaXMuY29tL2NzczI/ZmFtaWx5PUNpbnplbDp3Z2h0QDYwMDs5MDAmZGlzcGxheT1zd2FwIj4KPHN0eWxlPgo6cm9vdHstLWJnOiMwMzAzMDQ7LS1yZWQ6I2MwMTUxZjstLWluazojZjFlYmU2O2NvbG9yLXNjaGVtZTpkYXJrfQoqe2JveC1zaXppbmc6Ym9yZGVyLWJveDttYXJnaW46MH0KaHRtbCxib2R5e2hlaWdodDoxMDAlO2JhY2tncm91bmQ6dmFyKC0tYmcpO2NvbG9yOnZhcigtLWluayk7Zm9udC1mYW1pbHk6J0NpbnplbCcsR2VvcmdpYSxzZXJpZjtvdmVyZmxvdzpoaWRkZW59CmJvZHl7ZGlzcGxheTpncmlkO3BsYWNlLWl0ZW1zOmNlbnRlcn0KI3N0YWdle3Bvc2l0aW9uOnJlbGF0aXZlO3dpZHRoOm1pbigxMDB2dywxNzcuNzh2aCk7YXNwZWN0LXJhdGlvOjE2Lzk7YmFja2dyb3VuZDojMDAwO292ZXJmbG93OmhpZGRlbn0KY2FudmFze3Bvc2l0aW9uOmFic29sdXRlO2luc2V0OjA7d2lkdGg6MTAwJTtoZWlnaHQ6MTAwJTtkaXNwbGF5OmJsb2NrfQoubHtwb3NpdGlvbjphYnNvbHV0ZTtpbnNldDowO3BvaW50ZXItZXZlbnRzOm5vbmV9CiN2aWd7YmFja2dyb3VuZDpyYWRpYWwtZ3JhZGllbnQoY2lyY2xlLHRyYW5zcGFyZW50IDQ1JSxyZ2JhKDAsMCwwLC43NSkgMTAwJSl9CiNncmFpbntvcGFjaXR5Oi4wOTtiYWNrZ3JvdW5kLWltYWdlOnJlcGVhdGluZy1yYWRpYWwtZ3JhZGllbnQoY2lyY2xlIGF0IDE3JSAzMiUsI2ZmZiAwIDFweCx0cmFuc3BhcmVudCAxcHggM3B4KTttaXgtYmxlbmQtbW9kZTpvdmVybGF5O2FuaW1hdGlvbjpnIC40cyBzdGVwcygzKSBpbmZpbml0ZX0KQGtleWZyYW1lcyBnezUwJXt0cmFuc2Zvcm06dHJhbnNsYXRlKC0yJSwxJSl9fQojYmFyczpiZWZvcmUsI2JhcnM6YWZ0ZXJ7Y29udGVudDoiIjtwb3NpdGlvbjphYnNvbHV0ZTtsZWZ0OjA7cmlnaHQ6MDtoZWlnaHQ6OC41JTtiYWNrZ3JvdW5kOiMwMDB9CiNiYXJzOmJlZm9yZXt0b3A6MH0jYmFyczphZnRlcntib3R0b206MH0KI2ZhZGV7YmFja2dyb3VuZDojMDAwO29wYWNpdHk6MX0jZmxhc2h7YmFja2dyb3VuZDojZmZmO29wYWNpdHk6MH0KLmN7cG9zaXRpb246YWJzb2x1dGU7bGVmdDowO3JpZ2h0OjA7dGV4dC1hbGlnbjpjZW50ZXI7b3BhY2l0eTowfQojbG9nb3t0b3A6NDIlO2ZvbnQtc2l6ZTpjbGFtcCgyOHB4LDd2dyw5NnB4KTtmb250LXdlaWdodDo5MDA7bGV0dGVyLXNwYWNpbmc6LjIyZW07Y29sb3I6dmFyKC0tcmVkKTt0ZXh0LXNoYWRvdzowIDAgMzBweCAjN2EwMDA4LDAgMCA4MHB4ICM0MDB9CiNsb2dvIHNtYWxse2Rpc3BsYXk6YmxvY2s7Zm9udC1zaXplOi4xN2VtO2xldHRlci1zcGFjaW5nOi42ZW07Y29sb3I6IzhhNmE2YTttYXJnaW4tdG9wOjEuMmVtO2ZvbnQtd2VpZ2h0OjYwMH0KI2NhcHtib3R0b206MTUlO2ZvbnQtc2l6ZTpjbGFtcCgxNHB4LDIuNnZ3LDM0cHgpO2xldHRlci1zcGFjaW5nOi41ZW07Zm9udC13ZWlnaHQ6NjAwO3RleHQtc2hhZG93OjAgMCAxOHB4ICMwMDB9CiNsb2N7bGVmdDo3JTtyaWdodDphdXRvO3RvcDoxNCU7dGV4dC1hbGlnbjpsZWZ0O2ZvbnQtc2l6ZTpjbGFtcCgxMHB4LDEuNHZ3LDE4cHgpO2xldHRlci1zcGFjaW5nOi4zNWVtO2NvbG9yOiNkOGM5Yjh9CiNyZWN7bGVmdDo3JTtyaWdodDphdXRvO2JvdHRvbToxNCU7dGV4dC1hbGlnbjpsZWZ0O2ZvbnQ6NjAwIGNsYW1wKDExcHgsMS42dncsMjBweCkvMSBtb25vc3BhY2U7bGV0dGVyLXNwYWNpbmc6LjJlbTtjb2xvcjojZmY0YTRhfQojdG9hc3R7bGVmdDo3JTtyaWdodDphdXRvO2JvdHRvbToxNCU7dGV4dC1hbGlnbjpsZWZ0O2ZvbnQtc2l6ZTpjbGFtcCgxMXB4LDEuNXZ3LDIwcHgpO2xldHRlci1zcGFjaW5nOi4xNWVtO3BhZGRpbmc6LjdlbSAxLjFlbTtib3JkZXI6MXB4IHNvbGlkICM3YTEwMTg7YmFja2dyb3VuZDpyZ2JhKDE0LDQsNiwuOCk7d2lkdGg6bWF4LWNvbnRlbnR9CiN0aXRsZXt0b3A6MzMlO2ZvbnQtc2l6ZTpjbGFtcCgyNnB4LDcuNnZ3LDExMHB4KTtmb250LXdlaWdodDo5MDA7bGV0dGVyLXNwYWNpbmc6LjEyZW07bGluZS1oZWlnaHQ6MS4wNX0KI3RpdGxlIHNwYW57ZGlzcGxheTpibG9jaztvcGFjaXR5OjB9CiN0aXRsZSAuYXtjb2xvcjojZjRlZWU4O3RleHQtc2hhZG93OjAgMCA0MHB4ICM4YzA5MTJ9CiN0aXRsZSAuYntmb250LXNpemU6LjJlbTtsZXR0ZXItc3BhY2luZzouNWVtO21hcmdpbi10b3A6MS42ZW07Y29sb3I6dmFyKC0tcmVkKX0KI3RpdGxlIC5ke2ZvbnQtc2l6ZTouMTVlbTtsZXR0ZXItc3BhY2luZzouN2VtO21hcmdpbi10b3A6MS4yZW07Y29sb3I6IzlhOGM4NH0KI3N0YXJ0e3Bvc2l0aW9uOmFic29sdXRlO2luc2V0OjA7ZGlzcGxheTpncmlkO3BsYWNlLWl0ZW1zOmNlbnRlcjt0ZXh0LWFsaWduOmNlbnRlcjtiYWNrZ3JvdW5kOiMwMDA7ei1pbmRleDo5O3BvaW50ZXItZXZlbnRzOmF1dG99CmJ1dHRvbntmb250OjYwMCBjbGFtcCgxMnB4LDEuN3Z3LDIwcHgpICdDaW56ZWwnLHNlcmlmO2xldHRlci1zcGFjaW5nOi40ZW07Y29sb3I6dmFyKC0taW5rKTtiYWNrZ3JvdW5kOm5vbmU7Ym9yZGVyOjFweCBzb2xpZCB2YXIoLS1yZWQpO3BhZGRpbmc6MWVtIDJlbTtjdXJzb3I6cG9pbnRlcn0KYnV0dG9uOmhvdmVyLGJ1dHRvbjpmb2N1cy12aXNpYmxle2JhY2tncm91bmQ6dmFyKC0tcmVkKTtvdXRsaW5lOm5vbmV9CiNzdGFydCBwe21hcmdpbi1ib3R0b206MmVtO2NvbG9yOiM4YTdiNzQ7Zm9udC1zaXplOmNsYW1wKDEwcHgsMS4zdncsMTZweCk7bGV0dGVyLXNwYWNpbmc6LjNlbX0KPC9zdHlsZT48L2hlYWQ+PGJvZHk+CjxkaXYgaWQ9InN0YWdlIj4KPGNhbnZhcyBpZD0iYyI+PC9jYW52YXM+CjxkaXYgY2xhc3M9ImwiIGlkPSJ2aWciPjwvZGl2PjxkaXYgY2xhc3M9ImwiIGlkPSJncmFpbiI+PC9kaXY+CjxkaXYgY2xhc3M9ImwiIGlkPSJmYWRlIj48L2Rpdj48ZGl2IGNsYXNzPSJsIiBpZD0iZmxhc2giPjwvZGl2Pgo8ZGl2IGNsYXNzPSJjIiBpZD0ibG9nbyI+TUFMSUsgR0FNRVM8c21hbGw+TUFERSBJTiBBTEdFUklBPC9zbWFsbD48L2Rpdj4KPGRpdiBjbGFzcz0iYyIgaWQ9ImxvYyI+VEFORVpST1VGVCBERVNFUlQ8L2Rpdj4KPGRpdiBjbGFzcz0iYyIgaWQ9InJlYyI+4pePIFJFQzwvZGl2Pgo8ZGl2IGNsYXNzPSJjIiBpZD0idG9hc3QiPlBpY2tlZCB1cCBDb3JyaWRvciBLZXk8L2Rpdj4KPGRpdiBjbGFzcz0iYyIgaWQ9ImNhcCI+PC9kaXY+CjxkaXYgY2xhc3M9ImMiIGlkPSJ0aXRsZSI+PHNwYW4gY2xhc3M9ImEiPlRIRSBIQVVOVEVEIEhPVVNFPC9zcGFuPjxzcGFuIGNsYXNzPSJiIj5BIEdBTUUgQlkgTUFMSUsgR0FNRVM8L3NwYW4+PHNwYW4gY2xhc3M9ImQiPk1BREUgSU4gQUxHRVJJQTwvc3Bhbj48L2Rpdj4KPGRpdiBjbGFzcz0ibCIgaWQ9ImJhcnMiPjwvZGl2PgoKPC9kaXY+CjxzY3JpcHQgc3JjPSJodHRwczovL2Nkbi5qc2RlbGl2ci5uZXQvbnBtL3RocmVlQDAuMTU5LjAvYnVpbGQvdGhyZWUubWluLmpzIj48L3NjcmlwdD4KPHNjcmlwdD4KY29uc3QgVD1USFJFRSwkPWk9PmRvY3VtZW50LmdldEVsZW1lbnRCeUlkKGkpLGN2PSQoJ2MnKTsKY29uc3QgUj1uZXcgVC5XZWJHTFJlbmRlcmVyKHtjYW52YXM6Y3YsYW50aWFsaWFzOnRydWV9KTtSLnNoYWRvd01hcC5lbmFibGVkPXRydWU7Ui50b25lTWFwcGluZz1ULkFDRVNGaWxtaWNUb25lTWFwcGluZztSLnRvbmVNYXBwaW5nRXhwb3N1cmU9MS4xNTsKY29uc3Qgc2M9bmV3IFQuU2NlbmUoKSxjYW09bmV3IFQuUGVyc3BlY3RpdmVDYW1lcmEoNjAsMTYvOSwuMSwxNTApO3NjLmFkZChjYW0pOwpmdW5jdGlvbiBzaXplKCl7Y29uc3Qgcz0kKCdzdGFnZScpO1Iuc2V0UGl4ZWxSYXRpbyhNYXRoLm1pbigyLGRldmljZVBpeGVsUmF0aW8pKTtSLnNldFNpemUocy5jbGllbnRXaWR0aCxzLmNsaWVudEhlaWdodCxmYWxzZSk7Y2FtLmFzcGVjdD1zLmNsaWVudFdpZHRoL3MuY2xpZW50SGVpZ2h0O2NhbS51cGRhdGVQcm9qZWN0aW9uTWF0cml4KCl9CmFkZEV2ZW50TGlzdGVuZXIoJ3Jlc2l6ZScsc2l6ZSk7c2l6ZSgpOwpjb25zdCBybmQ9KGEsYik9PmErTWF0aC5yYW5kb20oKSooYi1hKTsKZnVuY3Rpb24gdHgoYzEsYzIscmVwKXtjb25zdCBrPWRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoJ2NhbnZhcycpO2sud2lkdGg9ay5oZWlnaHQ9MTI4O2NvbnN0IGc9ay5nZXRDb250ZXh0KCcyZCcpO2cuZmlsbFN0eWxlPWMxO2cuZmlsbFJlY3QoMCwwLDEyOCwxMjgpOwpmb3IobGV0IGk9MDtpPDQyMDtpKyspe2cuZmlsbFN0eWxlPWByZ2JhKCR7YzJ9LCR7cm5kKC4wNCwuMyl9KWA7Zy5maWxsUmVjdChybmQoMCwxMjgpLHJuZCgwLDEyOCkscm5kKDEsMTQpLHJuZCgxLDMpKX0KY29uc3QgdD1uZXcgVC5DYW52YXNUZXh0dXJlKGspO3Qud3JhcFM9dC53cmFwVD1ULlJlcGVhdFdyYXBwaW5nO3QucmVwZWF0LnNldChyZXAscmVwKTt0LmNvbG9yU3BhY2U9VC5TUkdCQ29sb3JTcGFjZTtyZXR1cm4gdH0KY29uc3QgTT0oYyxyPS45LHQscmVwPTEpPT5uZXcgVC5NZXNoU3RhbmRhcmRNYXRlcmlhbCh7Y29sb3I6Yyxyb3VnaG5lc3M6cixtYXA6dD90eCh0WzBdLHRbMV0scmVwKTpudWxsfSk7CmNvbnN0IEI9KHcsaCxkLG0seCx5LHoscCk9Pntjb25zdCBvPW5ldyBULk1lc2gobmV3IFQuQm94R2VvbWV0cnkodyxoLGQpLG0pO28ucG9zaXRpb24uc2V0KHgseSx6KTtvLmNhc3RTaGFkb3c9by5yZWNlaXZlU2hhZG93PXRydWU7cC5hZGQobyk7cmV0dXJuIG99Owpjb25zdCBBPShvLHApPT4ocC5hZGQobyksbyk7CgovKiBsaWdodHMgKi8KY29uc3QgaGVtaT1uZXcgVC5IZW1pc3BoZXJlTGlnaHQoMHg0OTQ2NDQsMHgxNjEyMTAsLjQpO3NjLmFkZChoZW1pKTsKY29uc3QgbW9vbj1uZXcgVC5EaXJlY3Rpb25hbExpZ2h0KDB4ODg5OWNjLC45KTttb29uLnBvc2l0aW9uLnNldCgtMjAsMzAsMTApO21vb24uY2FzdFNoYWRvdz10cnVlO3NjLmFkZChtb29uKTsKY29uc3QgaGw9bmV3IFQuUG9pbnRMaWdodCgweGZmNmE0ZCw4LDIwLDIpO3NjLmFkZChobCk7CmNvbnN0IGZsPW5ldyBULlNwb3RMaWdodCgweGZmZjBkNCwwLDI4LE1hdGguUEkqLjI0LC41NSwxLjQpO2ZsLmNhc3RTaGFkb3c9dHJ1ZTtzYy5hZGQoZmwsZmwudGFyZ2V0KTsKCi8qIERFU0VSVCAoc2FtZSBwYWxldHRlL29yYiBhcyB0aGUgZ2FtZSkgKi8KY29uc3QgRD1uZXcgVC5Hcm91cCgpLEg9bmV3IFQuR3JvdXAoKSxYPW5ldyBULkdyb3VwKCk7c2MuYWRkKEQsSCk7CmNvbnN0IHNhbmQ9TSgweDhlNmI0NywuOTQsWycjN2E1YTNhJywnMTkwLDE1MCwxMDAnXSwzMCk7CmNvbnN0IGdyPW5ldyBULk1lc2gobmV3IFQuUGxhbmVHZW9tZXRyeSgyNDAsMjQwKSxzYW5kKTtnci5yb3RhdGlvbi54PS1NYXRoLlBJLzI7Z3IucmVjZWl2ZVNoYWRvdz10cnVlO0QuYWRkKGdyKTsKZm9yKGxldCBpPTA7aTwyMjtpKyspe2NvbnN0IGQ9bmV3IFQuTWVzaChuZXcgVC5TcGhlcmVHZW9tZXRyeSgxLDE2LDEwKSxzYW5kKSxzPXJuZCgwLDEpPi41PzE6LTE7ZC5zY2FsZS5zZXQocm5kKDEwLDIyKSxybmQoMS42LDQpLHJuZCg4LDE2KSk7ZC5wb3NpdGlvbi5zZXQocypybmQoMTYsODApLC0uNCxybmQoLTkwLDUwKSk7RC5hZGQoZCl9CmNvbnN0IHNwPW5ldyBGbG9hdDMyQXJyYXkoMTUwMCk7Zm9yKGxldCBpPTA7aTw1MDA7aSsrKXtjb25zdCBhPXJuZCgwLDYuMjgpLGI9cm5kKC4wOCwxLjQpLHI9MTIwO3NwLnNldChbTWF0aC5jb3MoYSkqTWF0aC5jb3MoYikqcixNYXRoLnNpbihiKSpyLE1hdGguc2luKGEpKk1hdGguY29zKGIpKnJdLGkqMyl9CmNvbnN0IHNnPW5ldyBULkJ1ZmZlckdlb21ldHJ5KCk7c2cuc2V0QXR0cmlidXRlKCdwb3NpdGlvbicsbmV3IFQuQnVmZmVyQXR0cmlidXRlKHNwLDMpKTtELmFkZChuZXcgVC5Qb2ludHMoc2csbmV3IFQuUG9pbnRzTWF0ZXJpYWwoe3NpemU6MS42LHNpemVBdHRlbnVhdGlvbjpmYWxzZSxjb2xvcjoweGNmZDhmZixmb2c6ZmFsc2V9KSkpOwpjb25zdCBvcmI9bmV3IFQuTWVzaChuZXcgVC5TcGhlcmVHZW9tZXRyeSguNzUsMjAsMjApLG5ldyBULk1lc2hCYXNpY01hdGVyaWFsKHtjb2xvcjoweGZmZDdiYX0pKTtvcmIucG9zaXRpb24uc2V0KDAsMi4yLC0zMik7RC5hZGQob3JiKTsKY29uc3Qgb3JiTD1uZXcgVC5Qb2ludExpZ2h0KDB4ZmZiODhjLDgwLDUwLDEuMyk7b3JiLmFkZChvcmJMKTsKY29uc3QgZ2s9ZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgnY2FudmFzJyk7Z2sud2lkdGg9Z2suaGVpZ2h0PTEyODt7Y29uc3QgZz1nay5nZXRDb250ZXh0KCcyZCcpLHI9Zy5jcmVhdGVSYWRpYWxHcmFkaWVudCg2NCw2NCwwLDY0LDY0LDY0KTtyLmFkZENvbG9yU3RvcCgwLCdyZ2JhKDI1NSwyMjUsMTkwLDEpJyk7ci5hZGRDb2xvclN0b3AoLjMsJ3JnYmEoMjU1LDE3MCwxMTAsLjM1KScpO3IuYWRkQ29sb3JTdG9wKDEsJ3JnYmEoMjU1LDE0MCw4MCwwKScpO2cuZmlsbFN0eWxlPXI7Zy5maWxsUmVjdCgwLDAsMTI4LDEyOCl9CmNvbnN0IGdsb3c9bmV3IFQuU3ByaXRlKG5ldyBULlNwcml0ZU1hdGVyaWFsKHttYXA6bmV3IFQuQ2FudmFzVGV4dHVyZShnayksYmxlbmRpbmc6VC5BZGRpdGl2ZUJsZW5kaW5nLGRlcHRoV3JpdGU6ZmFsc2UsZm9nOmZhbHNlfSkpO2dsb3cuc2NhbGUuc2V0KDE0LDE0LDEpO29yYi5hZGQoZ2xvdyk7Ci8qIGV4dGVyaW9yIG9mIHRoZSBob3VzZSBmb3IgdGhlIGVzY2FwZSAqLwpYLnBvc2l0aW9uLnNldCgwLDAsLTI2KTtELmFkZChYKTtYLnZpc2libGU9ZmFsc2U7CkIoMTQsNiwxMCxNKDB4MWQxNjEzLC45NSxbJyMxZDE2MTMnLCc5MCw3MCw2MCddLDMpLDAsMywwLFgpOwpjb25zdCByZj1uZXcgVC5NZXNoKG5ldyBULkNvbmVHZW9tZXRyeSgxMC41LDMuNCw0KSxNKDB4MTAwYzBiKSk7cmYucG9zaXRpb24ueT03Ljc7cmYucm90YXRpb24ueT1NYXRoLlBJLzQ7WC5hZGQocmYpOwpjb25zdCB3aW5zPVstNCw0XS5tYXAoeD0+e2NvbnN0IHc9bmV3IFQuTWVzaChuZXcgVC5QbGFuZUdlb21ldHJ5KDEuNiwxLjgpLG5ldyBULk1lc2hCYXNpY01hdGVyaWFsKHtjb2xvcjoweGZmOTk1NX0pKTt3LnBvc2l0aW9uLnNldCh4LDMuNCw1LjAyKTtYLmFkZCh3KTtyZXR1cm4gd30pOwpCKDEuNywzLjIsLjIsTSgweDJhMWMxNCksMCwxLjYsNS4wNSxYKTsKCi8qIEhPVVNFIHJvb21zIChsaXZpbmcgcm9vbSwgY29ycmlkb3IsIGtpdGNoZW4sIGJlZHJvb20gYXMgaW4gdGhlIGdhbWUpICovCmNvbnN0IE9YPXtsaXY6MCxjb3I6NDAsa2l0OjgwLGJlZDoxMjB9OwpmdW5jdGlvbiByb29tKG94LHcsZCxoLGZjLHdjKXtjb25zdCB3bT1NKHdjLC45NSxbJyMnK3djLnRvU3RyaW5nKDE2KS5wYWRTdGFydCg2LCcwJyksJzIwLDEwLDEwJ10sMyksZm09TShmYywuOCxbJyMnK2ZjLnRvU3RyaW5nKDE2KS5wYWRTdGFydCg2LCcwJyksJzAsMCwwJ10sNCksY209TSgweDFhMTcxNyk7CmNvbnN0IG09bmV3IFQuTWVzaChuZXcgVC5Cb3hHZW9tZXRyeSh3LGgsZCksW3dtLHdtLGNtLGZtLHdtLHdtXS5tYXAoeD0+e3g9eC5jbG9uZSgpO3guc2lkZT1ULkJhY2tTaWRlO3JldHVybiB4fSkpO20ucG9zaXRpb24uc2V0KG94LGgvMiwwKTttLnJlY2VpdmVTaGFkb3c9dHJ1ZTtILmFkZChtKX0Kcm9vbSgwLDEyLDEyLDMuMiwweDNhMmExYywweDRhM2IzMik7cm9vbSg0MCwzLDMwLDIuOCwweDJhMjYyMiwweDNjM2EzNSk7cm9vbSg4MCwxMCw5LDMsMHg0NTQ1NGEsMHg1MTRhNDIpO3Jvb20oMTIwLDksMTAsMywweDNhMmExYywweDNhMzAzNCk7CmNvbnN0IEw9SDsKQig0LC44LDEuMixNKDB4MmExZTE4LC43KSwtMi40LC40LDQuNixMKTtCKDQsMSwuMyxNKDB4MmExZTE4LC43KSwtMi40LDEsNS4xLEwpOyAvLyBzb2ZhCkIoMS40LDEuMSwxLE0oMHgxNTE3MWEsLjQpLDQuNSwuNTUsLTUuNCxMKTsgLy8gaXJvbiBzYWZlCmNvbnN0IGRpYWw9bmV3IFQuTWVzaChuZXcgVC5DeWxpbmRlckdlb21ldHJ5KC4xMiwuMTIsLjA2LDE2KSxNKDB4Nzc3LC4zKSk7ZGlhbC5yb3RhdGlvbi54PU1hdGguUEkvMjtkaWFsLnBvc2l0aW9uLnNldCg0LjUsLjcsLTQuODgpO0wuYWRkKGRpYWwpOwpmb3IobGV0IGk9MDtpPDM7aSsrKXtjb25zdCBjPVsnIzZhNWI0YScsJyM0ZDVhNjYnLCcjNWQ0YTRhJ11baV0saz1kb2N1bWVudC5jcmVhdGVFbGVtZW50KCdjYW52YXMnKTtrLndpZHRoPWsuaGVpZ2h0PTMyO2NvbnN0IGc9ay5nZXRDb250ZXh0KCcyZCcpO2cuZmlsbFN0eWxlPWM7Zy5maWxsUmVjdCgwLDAsMzIsMzIpO2cuZmlsbFN0eWxlPScjMDAwJztnLmJlZ2luUGF0aCgpO2cuYXJjKDE2LDEyLDYsMCw2LjMpO2cuZmlsbFJlY3QoOCwyMCwxNiwxMik7Zy5maWxsKCk7CmNvbnN0IGY9bmV3IFQuTWVzaChuZXcgVC5QbGFuZUdlb21ldHJ5KC43LC45KSxuZXcgVC5NZXNoU3RhbmRhcmRNYXRlcmlhbCh7bWFwOm5ldyBULkNhbnZhc1RleHR1cmUoayl9KSk7Zi5wb3NpdGlvbi5zZXQoLTMraSoxLjEsMS43LC01Ljk1KTtMLmFkZChmKX0KLyogc3ltYm9sIHB1enpsZSB3YWxsICovCmNvbnN0IFNZTT1bJ+KYgCcsJ/CfkYEnLCfim6knLCfimL4nXSxzeT1TWU0ubWFwKChzLGkpPT57Y29uc3Qgaz1kb2N1bWVudC5jcmVhdGVFbGVtZW50KCdjYW52YXMnKTtrLndpZHRoPWsuaGVpZ2h0PTEyODtjb25zdCB0PW5ldyBULkNhbnZhc1RleHR1cmUoayksCiBtPW5ldyBULk1lc2gobmV3IFQuUGxhbmVHZW9tZXRyeSguOSwuOSksbmV3IFQuTWVzaEJhc2ljTWF0ZXJpYWwoe21hcDp0fSkpO20ucG9zaXRpb24uc2V0KC0xLjgraSoxLjIsMS43LC01LjkzKTtMLmFkZChtKTsKIG0uZHJhdz1vbj0+e2NvbnN0IGc9ay5nZXRDb250ZXh0KCcyZCcpO2cuZmlsbFN0eWxlPW9uPycjNGEwNTA4JzonIzBjMDkwOSc7Zy5maWxsUmVjdCgwLDAsMTI4LDEyOCk7Zy5zdHJva2VTdHlsZT1vbj8nI2ZmM2IyZic6JyM1YTFhMWEnO2cubGluZVdpZHRoPTQ7Zy5zdHJva2VSZWN0KDQsNCwxMjAsMTIwKTtnLmZvbnQ9JzcwcHggc2VyaWYnO2cudGV4dEFsaWduPSdjZW50ZXInO2cudGV4dEJhc2VsaW5lPSdtaWRkbGUnO2cuZmlsbFN0eWxlPW9uPycjZmZkMGMwJzonIzhhN2E3MCc7Zy5maWxsVGV4dChzLDY0LDcwKTt0Lm5lZWRzVXBkYXRlPXRydWV9O20uZHJhdyhmYWxzZSk7cmV0dXJuIG19KTsKLyogY29ycmlkb3IgZG9vcnMgKi8KZm9yKGxldCB6PS0xMjt6PD0xMjt6Kz02KXtCKC4xLDIuMiwxLjEsTSgweDJiMWQxNCwuOCxbJyMyYjFkMTQnLCcwLDAsMCddLDEpLDM4LjU1LDEuMSx6LEwpO0IoLjEsMi4yLDEuMSxNKDB4MmIxZDE0LC44KSw0MS40NSwxLjEseiszLEwpfQovKiBraXRjaGVuOiBjb3VudGVycyArIGtleSAqLwpCKDkuNCwuOSwuOCxNKDB4M2EzYTNjLC41KSw4MCwuNDUsLTQsTCk7QiguOCwuOSw2LE0oMHgzYTNhM2MsLjUpLDg0LjQsLjQ1LDAsTCk7CmNvbnN0IGtleT1uZXcgVC5Hcm91cCgpO2tleS5wb3NpdGlvbi5zZXQoODAuNiwuMDYsLjUpO0wuYWRkKGtleSk7Cntjb25zdCBtdD1uZXcgVC5NZXNoU3RhbmRhcmRNYXRlcmlhbCh7Y29sb3I6MHhkOGE5M2EsbWV0YWxuZXNzOi45LHJvdWdobmVzczouMjUsZW1pc3NpdmU6MHgzYTI2MDZ9KTtrZXkuYWRkKG5ldyBULk1lc2gobmV3IFQuVG9ydXNHZW9tZXRyeSguMDcsLjAyLDgsMTYpLG10KSk7Y29uc3Qgc2g9bmV3IFQuTWVzaChuZXcgVC5DeWxpbmRlckdlb21ldHJ5KC4wMTUsLjAxNSwuMjIsOCksbXQpO3NoLnJvdGF0aW9uLno9TWF0aC5QSS8yO3NoLnBvc2l0aW9uLng9LjE3O2tleS5hZGQoc2gpO2tleS5yb3RhdGlvbi54PS1NYXRoLlBJLzJ9Ci8qIGJlZHJvb206IGJlZCArIHdhcmRyb2JlICovCkIoMiwuNSwyLjYsTSgweDRhNDA0NSwuOSksMTE3LC4yNSwxLjUsTCk7QigyLjIsMi4zLDEsTSgweDIzMTYwZiwuOCxbJyMyMzE2MGYnLCcwLDAsMCddLDEpLDEyMCwxLjE1LC00LjQsTCk7QiguMDYsMS45LC40LG5ldyBULk1lc2hCYXNpY01hdGVyaWFsKHtjb2xvcjoweDAwMH0pLDExOS42LDEuMTUsLTMuOSxMKTsKCi8qIENIQVJBQ1RFUlMgKHJlYnVpbHQgZnJvbSB0aGUgZ2FtZSdzIGNyZWF0ZUFydGljdWxhdGVkRXhwbG9yZXIgLyBjcmVhdGVBcnRpY3VsYXRlZENyZWF0dXJlKSAqLwpmdW5jdGlvbiBta0V4KCl7Y29uc3QgZz1uZXcgVC5Hcm91cCgpLHNoPU0oMHg3YjQ5MzEsLjg0LFsnIzdiNDkzMScsJzQwLDIwLDEwJ10sMSkscGE9TSgweDIyMjUyYSwuODgpLGJrPU0oMHgxNzE4MWMsLjY1KSxibz1NKDB4MTIxMzE2LC43Miksc2s9TSgweDllNmM0ZSwuNjgpLGhyPU0oMHgxMjBmMGUsLjg4KTsKY29uc3QgcGVsPW5ldyBULkdyb3VwKCk7cGVsLnBvc2l0aW9uLnk9Ljk4O2cuYWRkKHBlbCk7CmNvbnN0IHRvcj1uZXcgVC5NZXNoKG5ldyBULkN5bGluZGVyR2VvbWV0cnkoLjE4NSwuMTU1LC41NiwxNiksc2gpO3Rvci5wb3NpdGlvbi55PS4yODtwZWwuYWRkKHRvcik7CkIoLjMyLC40NCwuMTgsYmssMCwuMzEsLS4yMSxwZWwpO0IoLjA0NSwuNDIsLjA0LGJrLC0uMTIsLjMxLC4xNCxwZWwpO0IoLjA0NSwuNDIsLjA0LGJrLC4xMiwuMzEsLjE0LHBlbCk7CmNvbnN0IGhkPW5ldyBULkdyb3VwKCk7aGQucG9zaXRpb24ueT0uNjI7cGVsLmFkZChoZCk7CmNvbnN0IGg9bmV3IFQuTWVzaChuZXcgVC5TcGhlcmVHZW9tZXRyeSguMTIyLDE4LDE4KSxzayk7aC5zY2FsZS5zZXQoLjk0LDEuMDYsMSk7aC5wb3NpdGlvbi55PS4xNDtoZC5hZGQoaCk7CmNvbnN0IGhhPW5ldyBULk1lc2gobmV3IFQuU3BoZXJlR2VvbWV0cnkoLjEyOSwxOCwxNCwwLDYuMjgzLDAsMS45NSksaHIpO2hhLnBvc2l0aW9uLnNldCgwLC4xNTYsLS4wMDgpO2hkLmFkZChoYSk7CmNvbnN0IGJlPW5ldyBULk1lc2gobmV3IFQuU3BoZXJlR2VvbWV0cnkoLjExOCwxNiwxMiwwLDYuMjgzLC41NSwxLjMyKSxocik7YmUucG9zaXRpb24uc2V0KDAsLjEyNCwuMDEyKTtoZC5hZGQoYmUpOwpjb25zdCBuaz1uZXcgVC5NZXNoKG5ldyBULkN5bGluZGVyR2VvbWV0cnkoLjA1NSwuMDY1LC4xLDEyKSxzayk7bmsucG9zaXRpb24ueT0uMDM7aGQuYWRkKG5rKTsKY29uc3QgbGltYj0odHkscnQscmIsbCxtLHgsYm9vdCk9Pntjb25zdCBwPW5ldyBULkdyb3VwKCk7cC5wb3NpdGlvbi5zZXQoeCx0eSwwKTtjb25zdCBvPW5ldyBULk1lc2gobmV3IFQuQ3lsaW5kZXJHZW9tZXRyeShydCxyYixsLDEyKSxtKTtvLnBvc2l0aW9uLnk9LWwvMjtvLmNhc3RTaGFkb3c9dHJ1ZTtwLmFkZChvKTtpZihib290KUIoLjExLC4wOSwuMjIsYm8sMCwtbCsuMDMsLjA0LHApO3JldHVybiBwfTsKY29uc3QgbGE9bGltYiguNTIsLjA1NSwuMDQ1LC41MixzaywtLjI0KSxyYT1saW1iKC41MiwuMDU1LC4wNDUsLjUyLHNrLC4yNCksbGw9bGltYigwLC4wNzgsLjA1NiwuOTQscGEsLS4xLDEpLHJsPWxpbWIoMCwuMDc4LC4wNTYsLjk0LHBhLC4xLDEpOwpwZWwuYWRkKGxhLHJhKTtnLmFkZChsbCxybCk7CmNvbnN0IHBoPUIoLjA3LC4xNCwuMDEyLG5ldyBULk1lc2hTdGFuZGFyZE1hdGVyaWFsKHtjb2xvcjoweDExMSxlbWlzc2l2ZToweDJhNWE3YSxlbWlzc2l2ZUludGVuc2l0eToxLjJ9KSwwLC0uNTIsLjA3LHJhKTtwaC5yb3RhdGlvbi54PS0uMzsKY29uc3Qgej17ZyxwZWwsaGQsbGEscmEsbGwscmwscGgsYW5pbSh0LHNwLHBvc2UpewogaWYocG9zZT09J2NvbGxhcHNlJyl7cGVsLnJvdGF0aW9uLng9TWF0aC5taW4oMS4zOCxwZWwucm90YXRpb24ueCsuMDM1KTtwZWwucG9zaXRpb24ueT1NYXRoLm1heCguMzIscGVsLnBvc2l0aW9uLnktLjAxNSk7aGQucm90YXRpb24ueD0uMzU7bGEucm90YXRpb24ueD0tLjQ7cmEucm90YXRpb24ueD0tLjI1O3JldHVybn0KIHBlbC5yb3RhdGlvbi54PTA7aGQucm90YXRpb24ueT1wb3NlPT0nbG9va2JhY2snP01hdGguc2luKHQqMi40KSouODU6TWF0aC5zaW4odCoxLjYpKi4wODsKIGNvbnN0IHM9TWF0aC5zaW4odCooc3A+Mj8xMDo2KSkqTWF0aC5taW4oLjg1LHNwKi4yMik7bGwucm90YXRpb24ueD1zO3JsLnJvdGF0aW9uLng9LXM7bGEucm90YXRpb24ueD0tcyouNzU7cmEucm90YXRpb24ueD1zKi40NS0uMTU7CiBwZWwucG9zaXRpb24ueT0uOTgrTWF0aC5hYnMoTWF0aC5jb3ModCo2KSkqTWF0aC5taW4oLjA2LHNwKi4wMTUpO3BoLnZpc2libGU9cG9zZT09J2ZpbG0nOwogaWYocG9zZT09J2ZpbG0nKXtyYS5yb3RhdGlvbi54PS0xLjM1O2xhLnJvdGF0aW9uLng9LjE1fX19Owp6LnJlc2V0PSgpPT57cGVsLnJvdGF0aW9uLnNldCgwLDAsMCk7cGVsLnBvc2l0aW9uLnk9Ljk4fTtyZXR1cm4gen0KZnVuY3Rpb24gbWtNb24oKXtjb25zdCBnPW5ldyBULkdyb3VwKCksc2s9TSgweDM1MmMyYSwuODIsWycjMzUyYzJhJywnMTAsNiw2J10sMSksc2g9bmV3IFQuTWVzaFN0YW5kYXJkTWF0ZXJpYWwoe2NvbG9yOjB4MTgxNzFhLHJvdWdobmVzczouOTQsc2lkZToyfSksYm49TSgweDZiNjI1OSwuNTUpOwpjb25zdCBzPW5ldyBULkdyb3VwKCk7cy5wb3NpdGlvbi55PTEuMzg7Zy5hZGQocyk7CmNvbnN0IGNoPW5ldyBULk1lc2gobmV3IFQuQ3lsaW5kZXJHZW9tZXRyeSguMTYsLjExLDEuMDUsMTIpLHNrKTtjaC5wb3NpdGlvbi55PS40MjtjaC5yb3RhdGlvbi54PS4yMjtzLmFkZChjaCk7CmNvbnN0IHNyPW5ldyBULk1lc2gobmV3IFQuQ29uZUdlb21ldHJ5KC4zNiwxLjY1LDE0LDEsdHJ1ZSksc2gpO3NyLnBvc2l0aW9uLnNldCgwLC0uMDUsLS4wMyk7cy5hZGQoc3IpOwpmb3IobGV0IGk9MDtpPDU7aSsrKXtjb25zdCByPW5ldyBULk1lc2gobmV3IFQuVG9ydXNHZW9tZXRyeSguMTU1LWkqLjAxMiwuMDE0LDYsMTQsNC4wOCksYm4pO3IucG9zaXRpb24uc2V0KDAsLjI1K2kqLjEzLC4wNik7ci5yb3RhdGlvbi5zZXQoLjIyLDAsLS40Nyk7cy5hZGQocil9CmNvbnN0IHNsPW5ldyBULk1lc2gobmV3IFQuU3BoZXJlR2VvbWV0cnkoLjE0NSwxNCwxNCksc2spO3NsLnNjYWxlLnNldCguODQsMS4zNCwxLjEyKTtzbC5wb3NpdGlvbi5zZXQoMCwxLjA0LC4xNCk7cy5hZGQoc2wpOwpjb25zdCBlbT1uZXcgVC5NZXNoQmFzaWNNYXRlcmlhbCh7Y29sb3I6MHhmZjNiMmZ9KTtbLTEsMV0uZm9yRWFjaCh4PT57Y29uc3QgZT1uZXcgVC5NZXNoKG5ldyBULlNwaGVyZUdlb21ldHJ5KC4wMTksOCw4KSxlbSk7ZS5wb3NpdGlvbi5zZXQoeCouMDQ4LDEuMDYsLjI2KTtzLmFkZChlKX0pOwpjb25zdCBleWVMPW5ldyBULlBvaW50TGlnaHQoMHhmZjJhMWEsMyw2LDIpO2V5ZUwucG9zaXRpb24uc2V0KDAsMS4wNiwuNCk7cy5hZGQoZXllTCk7CmNvbnN0IGFybXM9Wy0xLDFdLm1hcChkPT57Y29uc3QgcD1uZXcgVC5Hcm91cCgpO3AucG9zaXRpb24uc2V0KGQqLjIyLC43OCwuMDgpO2NvbnN0IHU9bmV3IFQuTWVzaChuZXcgVC5DeWxpbmRlckdlb21ldHJ5KC4wMzYsLjAyNCwxLjE1LDgpLHNrKTt1LnBvc2l0aW9uLnk9LS41NTt1LnJvdGF0aW9uLng9LS4yODtwLmFkZCh1KTsKZm9yKGxldCBjPS0xO2M8PTE7YysrKXtjb25zdCBrPW5ldyBULk1lc2gobmV3IFQuQ29uZUdlb21ldHJ5KC4wMSwuMTQsNSksYm4pO2sucG9zaXRpb24uc2V0KGMqLjAxOCwtMS4xNCwuMTYpO2sucm90YXRpb24ueD1NYXRoLlBJKy4zO3AuYWRkKGspfXMuYWRkKHApO3JldHVybiBwfSk7ClstMSwxXS5mb3JFYWNoKGQ9Pntjb25zdCBsPW5ldyBULk1lc2gobmV3IFQuQ3lsaW5kZXJHZW9tZXRyeSguMDQ4LC4wMjgsMS4zOCw4KSxzayk7bC5wb3NpdGlvbi5zZXQoZCouMTEsLjY5LDApO2cuYWRkKGwpfSk7CnJldHVybntnLHMsYXJtcyxleWVMLGFuaW0odCxzcCl7cy5yb3RhdGlvbi56PU1hdGguc2luKHQqMykqLjA2KnNwO3Mucm90YXRpb24ueD0uMTUrTWF0aC5zaW4odCo2KSouMDMqc3A7YXJtc1swXS5yb3RhdGlvbi54PS0uMytNYXRoLnNpbih0KjUpKi40KnNwO2FybXNbMV0ucm90YXRpb24ueD0tLjMtTWF0aC5zaW4odCo1KSouNCpzcDtnLnBvc2l0aW9uLnk9TWF0aC5hYnMoTWF0aC5zaW4odCo2KSkqLjA1KnNwfX19CmNvbnN0IGV4PW1rRXgoKSxtb249bWtNb24oKTtzYy5hZGQoZXguZyxtb24uZyk7CgovKiBFTlZJUk9OTUVOVCBTV0lUQ0ggKi8KbGV0IGN1ckVudj0nJztmdW5jdGlvbiBlbnYoZSl7aWYoY3VyRW52PT1lKXJldHVybjtjdXJFbnY9ZTtELnZpc2libGU9ZT09J2QnO0gudmlzaWJsZT1lPT0naCc7bW9vbi52aXNpYmxlPWU9PSdkJztobC52aXNpYmxlPWU9PSdoJzsKc2MuZm9nPWU9PSdkJz9uZXcgVC5Gb2dFeHAyKDB4MGIwYzE2LC4wMTYpOm5ldyBULkZvZ0V4cDIoMHgwNzA2MDcsLjA2NSk7c2MuYmFja2dyb3VuZD1uZXcgVC5Db2xvcihlPT0nZCc/MHgwNTA2MGQ6MHgwNTA0MDUpO2hlbWkuaW50ZW5zaXR5PWU9PSdkJz8uNTU6LjIyfQpjb25zdCBDPSh4LHkseixhLGIsYyk9PntjYW0ucG9zaXRpb24uc2V0KHgseSx6KTtjYW0ubG9va0F0KGEsYixjKX07CmNvbnN0IGxlcnA9KGEsYixwKT0+YSsoYi1hKSpwLGV6PXA9PnAqcCooMy0yKnApOwpjb25zdCBGTD0ocHgscHkscHosdHhfLHR5LHR6LHY9MTEwKT0+e2ZsLnBvc2l0aW9uLnNldChweCxweSxweik7ZmwudGFyZ2V0LnBvc2l0aW9uLnNldCh0eF8sdHksdHopO2ZsLmludGVuc2l0eT12fTsKY29uc3Qgcm9vbV89b3g9PntobC5wb3NpdGlvbi5zZXQob3gsMi43LDApO2hsLmludGVuc2l0eT03fTsKbGV0IHdhbGtaPXQ9PjE0LSh0LTUpKjEuMTU7CgovKiBTSE9UUzogW3N0YXJ0LGVuZCxmbihwLHQpXSAqLwpjb25zdCBTSD1bClswLDUsKCk9PntlbnYoJ2QnKTtleC5nLnZpc2libGU9bW9uLmcudmlzaWJsZT1mYWxzZTtDKDAsMiwyMCwwLDIsMCl9XSwKWzUsOSwocCx0KT0+e2VudignZCcpO2V4LmcudmlzaWJsZT10cnVlO21vbi5nLnZpc2libGU9ZmFsc2U7WC52aXNpYmxlPWZhbHNlO2NvbnN0IHo9d2Fsa1oodCk7ZXguZy5wb3NpdGlvbi5zZXQoMCwwLHopO2V4Lmcucm90YXRpb24ueT1NYXRoLlBJO2V4LmFuaW0odCwyLjYsJ2ZpbG0nKTsKIEMoMS4yK01hdGguc2luKHQqMS4zKSouMDUsMi40LHorNC44LDAsMS41LC0zMil9XSwKWzksMTMsKHAsdCk9Pntjb25zdCB6PXdhbGtaKHQpO2V4LmcucG9zaXRpb24uc2V0KDAsMCx6KTtleC5hbmltKHQsMi42LCdmaWxtJyk7Qyg0LjUsMS44K01hdGguc2luKHQqOSkqLjAyLHorLjUtcCoxLjUsMCwxLjQsei0yKX1dLApbMTMsMTgsKHAsdCk9Pntjb25zdCB6PXdhbGtaKHQpO2V4LmcucG9zaXRpb24uc2V0KDAsMCx6KTtleC5hbmltKHQsMi42LCd3YWxrJyk7b3JiLnNjYWxlLnNldFNjYWxhcigxK3AqLjYpO0MoMCwxLjEseiszLjUsMCwyLjIsLTMyKX1dLApbMTgsMjIsKHAsdCk9Pntjb25zdCB6PXdhbGtaKHQpO2V4LmcucG9zaXRpb24uc2V0KDAsMCx6KTtleC5hbmltKHQsMi40LCd3YWxrJyk7b3JiLnNjYWxlLnNldFNjYWxhcigxLjYrcCoxLjYpO0MoMS42LXAqLjQsMS41LHotNC4yLXAqMCwwLDEuNSx6KX1dLApbMjIsMjcsKHAsdCk9Pntjb25zdCB6PXdhbGtaKDIyKS0odC0yMikqLjI1O2V4LmcucG9zaXRpb24uc2V0KDAsMCx6KTtleC5hbmltKHQscDwuNDU/MS4yOjAscD4uNDU/J2NvbGxhcHNlJzond2FsaycpOwogQyhNYXRoLnNpbih0KjUpKi40KnAsTWF0aC5tYXgoLjUsMS43NS1wKjEuMykseisyLjQsMCwxLjQsLTMyKTtjYW0ucm90YXRpb24uej1NYXRoLnNpbih0KjMpKi4xOCpwO2NhbS5mb3Y9NjArTWF0aC5zaW4odCo0KSo4KnA7Y2FtLnVwZGF0ZVByb2plY3Rpb25NYXRyaXgoKTtjdi5zdHlsZS5maWx0ZXI9YGJsdXIoJHtwKjV9cHgpYH1dLApbMjcsMzEsKHAsdCk9PntlbnYoJ2gnKTtjdi5zdHlsZS5maWx0ZXI9J25vbmUnO2NhbS5mb3Y9NjI7Y2FtLnVwZGF0ZVByb2plY3Rpb25NYXRyaXgoKTtleC5nLnZpc2libGU9ZmFsc2U7cm9vbV8oMCk7CiBDKDAsbGVycCguMjUsMS42LGV6KHApKSwzLDAsbGVycCgzLDEuNCxleihwKSksLTQpO2NhbS5yb3RhdGlvbi56Kj0xLXA7aWYodD4yOS4yKUZMKDAsMS41LDMsMCwxLjIsLTUpfV0sClszMSwzNiwocCx0KT0+e3Jvb21fKDQwKTtjb25zdCB6PWxlcnAoMTMsLTEyLHApO0MoNDAsMS42K01hdGguc2luKHQqNykqLjAzLHosNDAsMS41LHotNik7RkwoNDAuMTUsMS41LHosNDAsMS4zLHotOCk7aGwuaW50ZW5zaXR5PU1hdGgucmFuZG9tKCk8LjA4PzA6Nn1dLApbMzYsMzkuNSwocCx0KT0+e2V4LmcudmlzaWJsZT10cnVlO3Jvb21fKDApO2V4LmcucG9zaXRpb24uc2V0KDAsMCxsZXJwKDMuNSwxLHApKTtleC5nLnJvdGF0aW9uLnk9TWF0aC5QSTtleC5hbmltKHQsMS42LCd3YWxrJyk7CiBDKDEuOCwxLjcsbGVycCg2LjQsNSxwKSwwLDEuMiwtNCk7RkwoLjIsMS41LGV4LmcucG9zaXRpb24uei0uMyxNYXRoLnNpbih0KjEuNSkqMy41LDEsLTYpfV0sClszOS41LDQyLChwLHQpPT57ZXguZy52aXNpYmxlPWZhbHNlO3Jvb21fKDgwKTtrZXkudmlzaWJsZT1wPC42MjtrZXkucm90YXRpb24uej10KjEuNTtDKDgwLjktcCouMiwuNDUsMS42LDgwLjYsLjA2LC41KTtGTCg4MS44LDIsMS42LDgwLjYsMCwuNSw3MCl9XSwKWzQyLDQ1LChwLHQpPT57cm9vbV8oMCk7c3kuZm9yRWFjaCgobSxpKT0+bS5kcmF3KHA+LjIraSouMTgpKTtDKGxlcnAoLTQuNSwtLjUscCksMS42LC0xLDAuNSwxLjcsLTUuOSk7RkwoLTQuNStwKjQsMS41LC0xLDAsMS43LC01LjksNzApfV0sCls0NSw0OC41LChwLHQpPT57ZW52KCdoJyk7bW9uLmcudmlzaWJsZT10cnVlO3Jvb21fKDQwKTtjb25zdCB6PWxlcnAoMTIsNSxwKTtDKDQwLDEuNitNYXRoLnNpbih0KjgpKi4wMyx6LDQwLDEuNSx6LTYpOwogY29uc3Qgb2ZmPXA+LjQ1JiZwPC42MjtGTCg0MC4xNSwxLjUseiw0MCwxLjMsei04LG9mZj8wOjExMCk7aGwuaW50ZW5zaXR5PW9mZj8wOjY7bW9uLmcucG9zaXRpb24uc2V0KDQwLDAsb2ZmfHxwPi42Mj8tNDotMTQpO21vbi5nLnJvdGF0aW9uLnk9MDttb24uYW5pbSh0LHA+LjYyPzE6MCl9XSwKWzQ4LjUsNTIsKHAsdCk9Pnttb24uZy52aXNpYmxlPXA+LjU7cm9vbV8oMTIwKTtjb25zdCBzaD1wPi41PyhwLS41KSouMjU6MDtDKDEyMCtybmQoLXNoLHNoKSwxLjU1K3JuZCgtc2gsc2gpLDMsMTIwLDEuNCwtNCk7RkwoMTIwLjEsMS41LDMsMTIwLDEuMywtNSk7CiBjb25zdCBxPU1hdGgubWluKDEsTWF0aC5tYXgoMCwocC0uNSkvLjQyKSk7bW9uLmcucG9zaXRpb24uc2V0KDEyMCwwLGxlcnAoLTQsMi4xLHEqcSkpO21vbi5nLnJvdGF0aW9uLnk9MDttb24uZy5zY2FsZS5zZXRTY2FsYXIoMStxKi4yKTttb24uYW5pbSh0LDEuNCk7aGwuaW50ZW5zaXR5PXA+LjQ1JiZwPC41NT8wOjZ9XSwKWzUyLDYwLChwLHQpPT57ZW52KCdkJyk7ZmwuaW50ZW5zaXR5PTA7Y2FtLnJvdGF0aW9uLno9MDttb24uZy5zY2FsZS5zZXRTY2FsYXIoMSk7WC52aXNpYmxlPXRydWU7ZXguZy52aXNpYmxlPXRydWU7ZXgucmVzZXQoKTt3aW5zLmZvckVhY2godz0+dy52aXNpYmxlPXA8Ljg1fHxNYXRoLnJhbmRvbSgpPC41KTsKIG1vbi5nLnZpc2libGU9dHJ1ZTttb24uZy5wb3NpdGlvbi5zZXQoMCwwLC0xOS42KTttb24uZy5yb3RhdGlvbi55PTA7bW9uLmFuaW0odCwwKTsKIGlmKHA8LjU1KXtjb25zdCBxPXAvLjU1LHo9LTE1K3EqMzQ7ZXguZy5wb3NpdGlvbi5zZXQoMCwwLHopO2V4Lmcucm90YXRpb24ueT0wO2V4LmFuaW0odCw1LHE+LjMmJnE8LjU/J2xvb2tiYWNrJzoncnVuJyk7QygtNC4yLDEuNSx6LTMsMCwxLjMseisxKX0KIGVsc2V7Y29uc3Qgej0tMTUrMzQqLjU1KjErMDtleC5nLnBvc2l0aW9uLnNldCgwLDAseik7ZXguZy5yb3RhdGlvbi55PU1hdGguUEk7ZXguYW5pbSh0LDAsJ3dhbGsnKTtDKDIsMS41LHorNC4yLShwLS41NSkqMywwLDEuNCx6LTgpfX1dLApbNjAsNjgsKCk9PntmbC5pbnRlbnNpdHk9MH1dXTsKCi8qIEFVRElPICovCmxldCBBQyxvdXQsd2luZCxkcm9uZSxOOwpmdW5jdGlvbiBuYigpe2NvbnN0IGI9QUMuY3JlYXRlQnVmZmVyKDEsQUMuc2FtcGxlUmF0ZSoyLEFDLnNhbXBsZVJhdGUpLGQ9Yi5nZXRDaGFubmVsRGF0YSgwKTtmb3IobGV0IGk9MDtpPGQubGVuZ3RoO2krKylkW2ldPU1hdGgucmFuZG9tKCkqMi0xO3JldHVybiBifQpmdW5jdGlvbiBpbml0QSgpe0FDPW5ldyBBdWRpb0NvbnRleHQoKTtvdXQ9QUMuY3JlYXRlR2FpbigpO291dC5nYWluLnZhbHVlPS44NTtjb25zdCBjcD1BQy5jcmVhdGVEeW5hbWljc0NvbXByZXNzb3IoKTtvdXQuY29ubmVjdChjcCk7Y3AuY29ubmVjdChBQy5kZXN0aW5hdGlvbik7Tj1uYigpOwpjb25zdCB3cz1BQy5jcmVhdGVCdWZmZXJTb3VyY2UoKTt3cy5idWZmZXI9Tjt3cy5sb29wPXRydWU7Y29uc3QgYnA9QUMuY3JlYXRlQmlxdWFkRmlsdGVyKCk7YnAudHlwZT0nYmFuZHBhc3MnO2JwLmZyZXF1ZW5jeS52YWx1ZT00MjA7YnAuUS52YWx1ZT0uNzt3aW5kPUFDLmNyZWF0ZUdhaW4oKTt3aW5kLmdhaW4udmFsdWU9MDt3cy5jb25uZWN0KGJwKTticC5jb25uZWN0KHdpbmQpO3dpbmQuY29ubmVjdChvdXQpO3dzLnN0YXJ0KCk7CmNvbnN0IGxmPUFDLmNyZWF0ZU9zY2lsbGF0b3IoKSxsZz1BQy5jcmVhdGVHYWluKCk7bGYuZnJlcXVlbmN5LnZhbHVlPS4xMztsZy5nYWluLnZhbHVlPTIyMDtsZi5jb25uZWN0KGxnKTtsZy5jb25uZWN0KGJwLmZyZXF1ZW5jeSk7bGYuc3RhcnQoKTsKY29uc3QgbHA9QUMuY3JlYXRlQmlxdWFkRmlsdGVyKCk7bHAudHlwZT0nbG93cGFzcyc7bHAuZnJlcXVlbmN5LnZhbHVlPTE0MDtkcm9uZT1BQy5jcmVhdGVHYWluKCk7ZHJvbmUuZ2Fpbi52YWx1ZT0wO2xwLmNvbm5lY3QoZHJvbmUpO2Ryb25lLmNvbm5lY3Qob3V0KTsKWzQxLDQzLjMsODIuNF0uZm9yRWFjaChmPT57Y29uc3Qgbz1BQy5jcmVhdGVPc2NpbGxhdG9yKCk7by50eXBlPSdzYXd0b290aCc7by5mcmVxdWVuY3kudmFsdWU9ZjtvLmNvbm5lY3QobHApO28uc3RhcnQoKX0pfQpjb25zdCB0bj0oZjAsZjEsZCx2LHR5PSdzaW5lJyxkZXN0KT0+e2NvbnN0IG89QUMuY3JlYXRlT3NjaWxsYXRvcigpLGc9QUMuY3JlYXRlR2FpbigpLG49QUMuY3VycmVudFRpbWU7by50eXBlPXR5O28uZnJlcXVlbmN5LnNldFZhbHVlQXRUaW1lKGYwLG4pO28uZnJlcXVlbmN5LmV4cG9uZW50aWFsUmFtcFRvVmFsdWVBdFRpbWUoZjEsbitkKTtnLmdhaW4uc2V0VmFsdWVBdFRpbWUodixuKTtnLmdhaW4uZXhwb25lbnRpYWxSYW1wVG9WYWx1ZUF0VGltZSguMDAxLG4rZCk7by5jb25uZWN0KGcpO2cuY29ubmVjdChkZXN0fHxvdXQpO28uc3RhcnQoKTtvLnN0b3AobitkKX07CmNvbnN0IG5zPShkLHYsZix0eT0nbG93cGFzcycpPT57Y29uc3Qgcz1BQy5jcmVhdGVCdWZmZXJTb3VyY2UoKSxnPUFDLmNyZWF0ZUdhaW4oKSxiPUFDLmNyZWF0ZUJpcXVhZEZpbHRlcigpLG49QUMuY3VycmVudFRpbWU7cy5idWZmZXI9TjtiLnR5cGU9dHk7Yi5mcmVxdWVuY3kudmFsdWU9ZjtnLmdhaW4uc2V0VmFsdWVBdFRpbWUodixuKTtnLmdhaW4uZXhwb25lbnRpYWxSYW1wVG9WYWx1ZUF0VGltZSguMDAxLG4rZCk7cy5jb25uZWN0KGIpO2IuY29ubmVjdChnKTtnLmNvbm5lY3Qob3V0KTtzLnN0YXJ0KG4sTWF0aC5yYW5kb20oKSk7cy5zdG9wKG4rZCl9Owpjb25zdCBTRlg9e2Jvb206KCk9Pnt0big3MCwyMiwyLjYsMS4xKTtucygxLjYsLjcsMzAwKX0sc3RlcDooKT0+bnMoLjA5LC41LDM4MCtybmQoLTgwLDgwKSksY2xpY2s6KCk9PntucyguMDMsLjYsNDAwMCwnaGlnaHBhc3MnKTtucyguMDUsLjQsMjUwMCwnaGlnaHBhc3MnKX0sCiBjaGltZTooKT0+e3RuKDEzMTgsMTMxOCwxLjIsLjE4KTt0bigxNzYwLDE3NjAsMS40LC4xMil9LGhlYXJ0OigpPT57dG4oNTUsMzUsLjI1LC44KTtzZXRUaW1lb3V0KCgpPT50big1NSwzNSwuMjUsLjU1KSwxNzApfSwKIGNyZWFrOigpPT50bigxODAsNzAsMS40LC4xMiwnc2F3dG9vdGgnKSxoaXQ6KCk9Pnt0big5MCwzMCwxLjIsLjkpO25zKC42LC42LDkwMCl9LAogc2NyZWFtOigpPT57WzEyMDAsMTY1MCwyMjMwLDMxMDBdLmZvckVhY2goZj0+dG4oZixmKi4zNSwxLjMsLjE4LCdzYXd0b290aCcpKTt0big2MCwyNSwxLjUsMS4yKTtucygxLjIsLjksMzAwMCl9LAogd2hvb3NoOigpPT5ucygxLjQsLjUsOTAwLCdiYW5kcGFzcycpfTsKY29uc3QgRVY9W1suNiwnYm9vbSddLFs1LCd3aG9vc2gnXSxbMTcuNSwnaGVhcnQnXSxbMTguNSwnaGVhcnQnXSxbMTkuNSwnaGVhcnQnXSxbMjAuNCwnaGVhcnQnXSxbMjEuMywnaGVhcnQnXSxbMjIuOCwnaGVhcnQnXSxbMjMuNiwnaGVhcnQnXSxbMjQuMywnaGVhcnQnXSxbMjUsJ2hlYXJ0J10sWzI5LjIsJ2NsaWNrJ10sWzMzLCdjcmVhayddLFszNiwnd2hvb3NoJ10sWzM5LjUsJ3dob29zaCddLFs0MS4yLCdjaGltZSddLFs0Mi4zLCdjbGljayddLFs0My4yLCdjbGljayddLFs0NCwnY2xpY2snXSxbNDUsJ3dob29zaCddLFs0Ni44LCdoaXQnXSxbNDguNSwnY3JlYWsnXSxbNTAuMywnaGl0J10sWzUxLjMsJ3NjcmVhbSddLFs1Mi4yLCd3aG9vc2gnXSxbNTYuMiwnaGVhcnQnXSxbNjAuNiwnYm9vbSddXTsKbGV0IGV2aT0wLHN0ZXBUPTA7CmZ1bmN0aW9uIGFtYmllbnQodCl7aWYoIUFDKXJldHVybjtjb25zdCBuPUFDLmN1cnJlbnRUaW1lO2NvbnN0IHc9dDw1Py4wMjp0PDI3Pyh0PDE4Py4yODouNDUpOnQ8Mjk/LjE1OnQ+NTImJnQ8NTk/LjQ6dD41OT8uMTouMDQ7CiBjb25zdCBkPXQ8LjU/MDp0PDU/LjI6dDwyNz8uMTQ6dDw1Mj8uMzp0PDYwPy4yMjouMzt3aW5kLmdhaW4uc2V0VGFyZ2V0QXRUaW1lKHcsbiwuNCk7ZHJvbmUuZ2Fpbi5zZXRUYXJnZXRBdFRpbWUoZCxuLC42KX0KCi8qIFVJIHRpbWVsaW5lICovCmNvbnN0IEs9W1swLDFdLFs1LDFdLFs1LjksMF0sWzI1LjgsMF0sWzI3LDFdLFsyOCwxXSxbMjkuNSwwXSxbNTEuNiwwXSxbNTEuOSwxXSxbNTIuMywxXSxbNTIuOCwwXSxbNTguMywwXSxbNTkuNiwxXSxbNjgsMV1dOwpjb25zdCBpcD0oYSx0KT0+e2ZvcihsZXQgaT0xO2k8YS5sZW5ndGg7aSsrKWlmKHQ8PWFbaV1bMF0pe2NvbnN0W2EwLGIwXT1hW2ktMV0sW2ExLGIxXT1hW2ldO3JldHVybiBiMCsoYjEtYjApKih0LWEwKS8oYTEtYTApfXJldHVybiBhW2EubGVuZ3RoLTFdWzFdfTsKY29uc3QgQ0FQUz1bWzM2LjMsMzksJ0VYUExPUkUnXSxbMzkuNyw0MS44LCdGSU5EIFRIRSBLRVlTJ10sWzQyLjIsNDQuOCwnU09MVkUgVEhFIFBVWlpMRVMnXSxbNDUuMiw0OC4zLCdTVVJWSVZFJ11dOwpjb25zdCBDVVRTPVszNiwzOS41LDQyLDQ1LDQ4LjVdOwpsZXQgdDA9MCxydW49ZmFsc2U7CmZ1bmN0aW9uIHVpKHQpe2xldCBmPWlwKEssdCk7Q1VUUy5mb3JFYWNoKGM9PntpZih0PmMmJnQ8YysuMilmPU1hdGgubWF4KGYsLjkqKDEtKHQtYykvLjIpKX0pOyQoJ2ZhZGUnKS5zdHlsZS5vcGFjaXR5PWY7CiAkKCdsb2dvJykuc3R5bGUub3BhY2l0eT10PC44PzA6dDwxLjg/KHQtLjgpOnQ8ND8xOk1hdGgubWF4KDAsNC44LXQpOwogJCgnbG9jJykuc3R5bGUub3BhY2l0eT10PjUuNiYmdDw5P01hdGgubWluKDEsdC01LjYpKi45OjA7CiAkKCdyZWMnKS5zdHlsZS5vcGFjaXR5PXQ+NS41JiZ0PDEzPyhNYXRoLnNpbih0KjUpPjA/MTouMjUpOjA7CiAkKCd0b2FzdCcpLnN0eWxlLm9wYWNpdHk9dD40MS43JiZ0PDQ0LjU/MTowOwogY29uc3QgY3A9Q0FQUy5maW5kKGM9PnQ+Y1swXSYmdDxjWzFdKTskKCdjYXAnKS50ZXh0Q29udGVudD1jcD9jcFsyXTonJzskKCdjYXAnKS5zdHlsZS5vcGFjaXR5PWNwPzE6MDsKIFtbJy5hJyw2MC44XSxbJy5iJyw2Mi42XSxbJy5kJyw2NC4zXV0uZm9yRWFjaCgoW3MsYV0pPT57ZG9jdW1lbnQucXVlcnlTZWxlY3RvcignI3RpdGxlICcrcykuc3R5bGUub3BhY2l0eT1NYXRoLm1heCgwLE1hdGgubWluKDEsKHQtYSkvMS4yKSl9KTskKCd0aXRsZScpLnN0eWxlLm9wYWNpdHk9dD42MD8xOjA7CiAkKCdmbGFzaCcpLnN0eWxlLm9wYWNpdHk9dD41MS4yJiZ0PDUxLjU/Ljk6MDskKCd2aWcnKS5zdHlsZS5iYWNrZ3JvdW5kPSh0PjIyJiZ0PDI3KT8ncmFkaWFsLWdyYWRpZW50KGNpcmNsZSxyZ2JhKDI1NSwyMDAsMTYwLC4wNSkgMjUlLHJnYmEoMjUsNCw2LC43KSA3MiUsIzA1MDAwMiAxMDAlKSc6J3JhZGlhbC1ncmFkaWVudChjaXJjbGUsdHJhbnNwYXJlbnQgNDUlLHJnYmEoMCwwLDAsLjc1KSAxMDAlKSd9CmZ1bmN0aW9uIGZyYW1lKCl7aWYoIXJ1bilyZXR1cm47Y29uc3QgdD0ocGVyZm9ybWFuY2Uubm93KCktdDApLzEwMDA7CiB3aGlsZShldmk8RVYubGVuZ3RoJiZFVltldmldWzBdPD10KXtjb25zdCBuPUVWW2V2aSsrXVsxXTtpZihBQy5zdGF0ZT09PSdydW5uaW5nJylTRlhbbl0oKX0KIGlmKCgodD41JiZ0PDI3KXx8KHQ+MzEmJnQ8NDgpfHwodD41MiYmdDw1OCkpJiZ0PnN0ZXBUKXtpZihBQy5zdGF0ZT09PSdydW5uaW5nJylTRlguc3RlcCgpO3N0ZXBUPXQrKHQ+NTI/LjI1OnQ+MzE/LjU1Oi42KX0KIGFtYmllbnQodCk7Y29uc3Qgcz1TSC5maW5kKHM9PnQ+PXNbMF0mJnQ8c1sxXSk7aWYocylzWzJdKCh0LXNbMF0pLyhzWzFdLXNbMF0pLHQpO3VpKHQpO1IucmVuZGVyKHNjLGNhbSk7CiBpZih0Pj02OCl7cnVuPWZhbHNlO3JldHVybn0KIHJlcXVlc3RBbmltYXRpb25GcmFtZShmcmFtZSl9CmZ1bmN0aW9uIGJlZ2luKCl7dHJ5e2luaXRBKCk7QUMucmVzdW1lKCl9Y2F0Y2goZSl7fXQwPXBlcmZvcm1hbmNlLm5vdygpO3J1bj10cnVlO2ZyYW1lKCl9ClsncG9pbnRlcmRvd24nLCdrZXlkb3duJywndG91Y2hzdGFydCddLmZvckVhY2goZT0+YWRkRXZlbnRMaXN0ZW5lcihlLCgpPT57aWYoQUMmJkFDLnN0YXRlIT09J3J1bm5pbmcnKUFDLnJlc3VtZSgpfSkpOwplbnYoJ2QnKTtDKDAsMiwyMCwwLDIsMCk7YmVnaW4oKTsKPC9zY3JpcHQ+PC9ib2R5PjwvaHRtbD4K";
+
+      function decodeTrailerHtml() {
+        const bin = atob(TRAILER_B64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) {
+          bytes[i] = bin.charCodeAt(i);
+        }
+        return new TextDecoder('utf-8').decode(bytes);
+      }
+
+      function loadOfficialTrailer() {
+        if (!officialTrailerFrame) return;
+        try {
+          officialTrailerFrame.srcdoc = decodeTrailerHtml();
+        } catch (_err) {
+          // Fallback if srcdoc is not supported
+        }
+      }
+
+      loadOfficialTrailer();
+
+      if (replayTrailerBtn) {
+        replayTrailerBtn.addEventListener('click', function () {
+          loadOfficialTrailer();
+        });
+      }
 
       /* ========================================================================
          8. NAVBAR SCROLL STATE & BACK TO TOP
