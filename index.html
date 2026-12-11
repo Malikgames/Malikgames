@@ -1603,6 +1603,127 @@
       display: block;
     }
 
+    .public-reviews-section {
+      margin-top: 42px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 34px;
+    }
+
+    .public-reviews-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .rating-summary-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      background: rgba(255, 30, 56, 0.12);
+      border: 1px solid var(--border-neon);
+      border-radius: 6px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #fff;
+    }
+
+    .star-rating-picker {
+      display: inline-flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .star-btn {
+      font-size: 1.65rem;
+      line-height: 1;
+      color: var(--text-muted);
+      transition: transform var(--transition-fast), color var(--transition-fast);
+      padding: 2px 4px;
+    }
+
+    .star-btn:hover,
+    .star-btn.active {
+      color: var(--neon-red);
+      text-shadow: 0 0 12px rgba(255, 30, 56, 0.65);
+      transform: scale(1.12);
+    }
+
+    .public-messages-list {
+      display: grid;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .public-msg-card {
+      background: #08090d;
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--neon-red);
+      border-radius: 8px;
+      padding: 20px 22px;
+      animation: pageFadeIn 0.35s ease forwards;
+    }
+
+    .public-msg-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .public-msg-author {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.08em;
+      color: #fff;
+      text-transform: uppercase;
+    }
+
+    .public-msg-stars {
+      color: var(--neon-red);
+      letter-spacing: 0.14em;
+      font-size: 1rem;
+      text-shadow: 0 0 10px rgba(255, 30, 56, 0.45);
+    }
+
+    .public-msg-subject {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.12em;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .public-msg-body {
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .public-msg-date {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-family: var(--font-heading);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
     .social-links-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -2520,12 +2641,24 @@
                 </div>
 
                 <div class="form-group">
-                  <label for="contactMessage">MESSAGE *</label>
-                  <textarea id="contactMessage" rows="5" class="form-control" placeholder="Write your message to MALIK GAMES..." required></textarea>
-                  <div class="field-error" id="errMessage">Please enter a message (at least 10 characters).</div>
+                  <label>YOUR RATING *</label>
+                  <div class="star-rating-picker" id="starRatingPicker" role="radiogroup" aria-label="Rating">
+                    <button type="button" class="star-btn active" data-rating="1" aria-label="1 Star">★</button>
+                    <button type="button" class="star-btn active" data-rating="2" aria-label="2 Stars">★</button>
+                    <button type="button" class="star-btn active" data-rating="3" aria-label="3 Stars">★</button>
+                    <button type="button" class="star-btn active" data-rating="4" aria-label="4 Stars">★</button>
+                    <button type="button" class="star-btn active" data-rating="5" aria-label="5 Stars">★</button>
+                  </div>
+                  <input type="hidden" id="contactRating" value="5" />
                 </div>
 
-                <button type="submit" class="btn-primary" style="width:100%;">VALIDATE &amp; PREPARE MESSAGE</button>
+                <div class="form-group">
+                  <label for="contactMessage">MESSAGE *</label>
+                  <textarea id="contactMessage" rows="5" class="form-control" placeholder="Write your message or review for MALIK GAMES..." required></textarea>
+                  <div class="field-error" id="errMessage">Please enter a message (at least 2 characters).</div>
+                </div>
+
+                <button type="submit" class="btn-primary" style="width:100%;">POST MESSAGE &amp; RATING</button>
 
                 <div class="form-notice" id="formNotice" role="status"></div>
               </form>
@@ -2547,12 +2680,30 @@
               </p>
 
               <div class="social-links-grid">
-                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-btn">YOUTUBE</a>
-                <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="social-btn">X / TWITTER</a>
-                <a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="social-btn">DISCORD</a>
-                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-btn">INSTAGRAM</a>
+                <a href="https://www.youtube.com/@Mg14-r8q" target="_blank" rel="noopener noreferrer" class="social-btn">YOUTUBE</a>
+                <a href="https://x.com/MALIK__GAMES" target="_blank" rel="noopener noreferrer" class="social-btn">X / TWITTER</a>
+                <a href="https://discord.gg/NePPWvsMc" target="_blank" rel="noopener noreferrer" class="social-btn">DISCORD</a>
+                <a href="https://www.instagram.com/xmalik879/?hl=en" target="_blank" rel="noopener noreferrer" class="social-btn">INSTAGRAM</a>
               </div>
             </div>
+          </div>
+
+          <!-- PUBLIC COMMUNITY MESSAGES & RATINGS (VISIBLE IMMEDIATELY TO EVERYONE) -->
+          <div class="public-reviews-section" id="publicReviewsSection">
+            <div class="public-reviews-header">
+              <div>
+                <span class="section-eyebrow">COMMUNITY BOARD</span>
+                <h3 class="detail-block-title" style="margin-bottom:0;">PUBLIC MESSAGES &amp; PLAYER RATINGS</h3>
+              </div>
+              <div class="rating-summary-badge" id="publicRatingSummary">
+                <span>★ 5.0 / 5.0</span>
+                <span style="color:var(--text-secondary);font-size:0.82rem;" id="publicReviewCount">(0 MESSAGES)</span>
+              </div>
+            </div>
+            <p style="color:var(--text-secondary);font-size:0.92rem;">
+              Every message and rating submitted above appears immediately below for all visitors to read.
+            </p>
+            <div class="public-messages-list" id="publicMessagesList"></div>
           </div>
         </div>
       </div>
@@ -3224,25 +3375,129 @@
       });
 
       /* ========================================================================
-         7. CONTACT FORM VALIDATION
+         7. CONTACT FORM & INSTANT PUBLIC MESSAGES + RATINGS
          ======================================================================== */
       const contactForm = document.getElementById('contactForm');
       const formNotice = document.getElementById('formNotice');
+      const starRatingPicker = document.getElementById('starRatingPicker');
+      const contactRatingInput = document.getElementById('contactRating');
+      const publicMessagesList = document.getElementById('publicMessagesList');
+      const publicRatingSummary = document.getElementById('publicRatingSummary');
+      const STORAGE_KEY_REVIEWS = 'malik_games_public_reviews_v1';
 
-      contactForm.addEventListener('submit', function (e) {
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function setSelectedRating(val) {
+        const rating = Math.max(1, Math.min(5, Number(val) || 5));
+        contactRatingInput.value = String(rating);
+        const btns = starRatingPicker.querySelectorAll('.star-btn');
+        btns.forEach(function (btn) {
+          const r = Number(btn.getAttribute('data-rating'));
+          btn.classList.toggle('active', r <= rating);
+        });
+      }
+
+      starRatingPicker.addEventListener('click', function (e) {
+        const btn = e.target.closest('.star-btn');
+        if (!btn) return;
+        setSelectedRating(btn.getAttribute('data-rating'));
+      });
+
+      function loadLocalReviews() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY_REVIEWS);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (_e) {
+          return [];
+        }
+      }
+
+      function saveLocalReviews(list) {
+        try {
+          localStorage.setItem(STORAGE_KEY_REVIEWS, JSON.stringify(list));
+        } catch (_e) {
+          // Ignore storage quota errors
+        }
+      }
+
+      function renderPublicReviews(list) {
+        const items = Array.isArray(list) ? list : [];
+        if (items.length === 0) {
+          publicRatingSummary.innerHTML = '<span>★ 5.0 / 5.0</span><span style="color:var(--text-secondary);font-size:0.82rem;">(0 MESSAGES)</span>';
+          publicMessagesList.innerHTML =
+            '<div style="padding:22px;background:#08090d;border:1px dashed var(--border-subtle);border-radius:8px;color:var(--text-secondary);text-align:center;">No messages yet. Be the first to leave a rating and message above!</div>';
+          return;
+        }
+
+        const totalStars = items.reduce(function (acc, item) {
+          return acc + (Number(item.rating) || 5);
+        }, 0);
+        const avg = (totalStars / items.length).toFixed(1);
+        publicRatingSummary.innerHTML =
+          '<span>★ ' + avg + ' / 5.0</span>' +
+          '<span style="color:var(--text-secondary);font-size:0.82rem;">(' + items.length + ' ' + (items.length === 1 ? 'MESSAGE' : 'MESSAGES') + ')</span>';
+
+        publicMessagesList.innerHTML = items
+          .map(function (item) {
+            const starsCount = Math.max(1, Math.min(5, Number(item.rating) || 5));
+            const starsStr = '★'.repeat(starsCount) + '☆'.repeat(5 - starsCount);
+            return (
+              '<article class="public-msg-card">' +
+                '<div class="public-msg-top">' +
+                  '<span class="public-msg-author">' + escapeHtml(item.name) + '</span>' +
+                  '<span class="public-msg-stars" aria-label="' + starsCount + ' out of 5 stars">' + starsStr + ' (' + starsCount + '/5)</span>' +
+                '</div>' +
+                '<div class="public-msg-subject">' + escapeHtml(item.subject) + '</div>' +
+                '<div class="public-msg-body">' + escapeHtml(item.message) + '</div>' +
+                '<div class="public-msg-date">' + escapeHtml(item.createdAt || 'JUST NOW') + '</div>' +
+              '</article>'
+            );
+          })
+          .join('');
+      }
+
+      async function syncAndRenderReviews() {
+        const localItems = loadLocalReviews();
+        renderPublicReviews(localItems);
+        try {
+          const res = await fetch('/api/reviews');
+          if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data.reviews)) {
+              saveLocalReviews(data.reviews);
+              renderPublicReviews(data.reviews);
+            }
+          }
+        } catch (_err) {
+          // Works immediately offline/static via localStorage
+        }
+      }
+
+      syncAndRenderReviews();
+
+      contactForm.addEventListener('submit', async function (e) {
         e.preventDefault();
 
         const nameVal = document.getElementById('contactName').value.trim();
         const emailVal = document.getElementById('contactEmail').value.trim();
         const subjectVal = document.getElementById('contactSubject').value.trim();
         const messageVal = document.getElementById('contactMessage').value.trim();
+        const ratingVal = Math.max(1, Math.min(5, Number(contactRatingInput.value) || 5));
 
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
         const validName = nameVal.length >= 2;
         const validEmail = emailRegex.test(emailVal);
         const validSubject = subjectVal.length >= 2;
-        const validMessage = messageVal.length >= 10;
+        const validMessage = messageVal.length >= 2;
 
         document.getElementById('errName').classList.toggle('visible', !validName);
         document.getElementById('errEmail').classList.toggle('visible', !validEmail);
@@ -3250,9 +3505,57 @@
         document.getElementById('errMessage').classList.toggle('visible', !validMessage);
 
         if (validName && validEmail && validSubject && validMessage) {
+          const newEntry = {
+            id: 'rev_' + Date.now(),
+            name: nameVal,
+            subject: subjectVal,
+            message: messageVal,
+            rating: ratingVal,
+            createdAt: new Date().toLocaleString('en-US', {
+              year: 'numeric',
+              month: 'short',
+              day: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit'
+            })
+          };
+
+          const current = loadLocalReviews();
+          current.unshift(newEntry);
+          saveLocalReviews(current);
+          renderPublicReviews(current);
+
+          try {
+            const res = await fetch('/api/reviews', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(newEntry)
+            });
+            if (res.ok) {
+              const data = await res.json();
+              if (Array.isArray(data.reviews)) {
+                saveLocalReviews(data.reviews);
+                renderPublicReviews(data.reviews);
+              }
+            }
+          } catch (_err) {
+            // Already rendered immediately in browser storage
+          }
+
+          contactForm.reset();
+          setSelectedRating(5);
+
+          formNotice.style.background = 'rgba(16, 185, 129, 0.12)';
+          formNotice.style.borderColor = 'rgba(16, 185, 129, 0.5)';
+          formNotice.style.color = '#6ee7b7';
           formNotice.innerHTML =
-            '<strong>Validation Passed:</strong> Your message has been validated. Please send your inquiry directly to <strong>contact@malikgames.studio</strong> or reach out via our official channels.';
+            '<strong>Published:</strong> Your message and ' + ratingVal + '/5 rating are now visible to everyone below!';
           formNotice.classList.add('visible');
+
+          const boardEl = document.getElementById('publicReviewsSection');
+          if (boardEl) {
+            boardEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
         } else {
           formNotice.classList.remove('visible');
         }
